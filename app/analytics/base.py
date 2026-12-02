@@ -6,8 +6,8 @@ from app.periods import Period
 @dataclass
 class Totals:
     active_users: int
-    mew_users: int
-    session: int
+    new_users: int
+    sessions: int
     page_views: int
     avg_session_duration: float
     engagement_rate: float
