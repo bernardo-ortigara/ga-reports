@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+  <meta name="x-apple-disable-message-reformatting">
+  <title>Relatório de novembro de 2026</title>
+  <style>
+    body { margin: 0; padding: 0; background-color: #f1ece7; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table { border-collapse: separate; border-spacing: 0; mso-table-lspace: 0; mso-table-rspace: 0; }
+    td { padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    img { display: block; border: 0; outline: none; text-decoration: none; }
+    h1, h2, p { margin: 0; font-family: Arial, Helvetica, sans-serif; mso-line-height-rule: exactly; }
+
+    .page { background-color: #f1ece7; }
+    .container { width: 100%; max-width: 600px; }
+    .container-cell { padding: 16px; }
+    .gap { height: 12px; font-size: 1px; line-height: 12px; mso-line-height-rule: exactly; }
+
+    .header { background-color: #22201e; border-radius: 20px; }
+    .header-text { padding: 36px 0 36px 32px; }
+    .header-space { height: 62px; font-size: 1px; line-height: 62px; mso-line-height-rule: exactly; }
+    .header-image { border-radius: 0 20px 20px 0; }
+    .client { padding-bottom: 8px; font-size: 15px; line-height: 22px; color: #c9c3bc; }
+    .title { font-size: 38px; line-height: 42px; font-weight: bold; letter-spacing: -0.76px; color: #ffffff; }
+    .title-period { color: #ff480a; }
+
+    .kpi { box-sizing: border-box; padding: 22px 24px; background-color: #ffffff; border-radius: 20px; }
+    .kpi-gap { width: 12px; font-size: 1px; line-height: 12px; }
+    .kpi-label { padding-bottom: 6px; font-size: 15px; line-height: 22px; color: #5f5b56; }
+    .kpi-value { padding-bottom: 6px; font-size: 34px; line-height: 40px; font-weight: bold; letter-spacing: -0.51px; color: #22201e; }
+    .kpi-change { font-size: 13px; line-height: 18px; color: #5f5b56; }
+    .up { font-weight: bold; color: #17753a; }
+    .down { font-weight: bold; color: #b3122b; }
+
+    .card { padding: 28px 28px 32px 28px; background-color: #ffffff; border-radius: 20px; }
+    .section-title { font-size: 20px; line-height: 26px; font-weight: bold; color: #22201e; }
+    .item { padding-top: 20px; }
+    .item-label { padding-bottom: 8px; font-size: 15px; line-height: 22px; color: #22201e; word-break: break-word; }
+    .item-value { padding: 0 0 8px 16px; font-size: 15px; line-height: 22px; font-weight: bold; color: #22201e; white-space: nowrap; }
+    .bar { height: 8px; font-size: 1px; line-height: 8px; border-radius: 4px; mso-line-height-rule: exactly; }
+    .bar-rest { height: 8px; font-size: 1px; line-height: 8px; mso-line-height-rule: exactly; }
+
+    .footer { padding: 40px 32px 32px 32px; background-color: #22201e; border-radius: 20px; }
+    .message { padding-bottom: 48px; font-size: 30px; line-height: 36px; font-weight: bold; letter-spacing: -0.45px; color: #ffffff; }
+    .message-muted { color: #8f8a83; }
+    .agency { padding-bottom: 20px; font-size: 15px; line-height: 22px; font-weight: bold; color: #ffffff; }
+    .site { padding: 0 0 20px 16px; font-size: 15px; line-height: 22px; color: #c9c3bc; white-space: nowrap; }
+    .site-link { color: #c9c3bc; text-decoration: none; }
+    .footer-logo { width: 100%; max-width: 504px; height: auto; }
+
+    @media only screen and (max-width: 599px) {
+      .header-image-cell { display: none !important; }
+      .header-text { padding-right: 24px !important; }
+      .title { font-size: 30px !important; line-height: 34px !important; }
+      .kpi { display: block !important; width: auto !important; }
+      .kpi-gap { display: block !important; height: 12px !important; }
+      .message { font-size: 26px !important; line-height: 32px !important; }
+    }
+  </style>
+</head>
+<body>
+  <table role="presentation" class="page" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f1ece7">
+    <tr>
+      <td align="center">
+        <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+        <table role="presentation" class="container" width="100%" cellpadding="0" cellspacing="0" border="0">
+          <tr>
+            <td class="container-cell">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <!-- Cabeçalho -->
+                <tr>
+                  <td class="header" bgcolor="#22201e">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td class="header-text" align="left" valign="top">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td>
+                                <img src="https://storage.googleapis.com/vetta-email-asssets/logo.png" width="140" height="24" alt="Vetta Sites">
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="header-space" height="62">&nbsp;</td>
+                            </tr>
+                            <tr>
+                              <td class="client">{{ client_name }}</td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <h1 class="title">Relatório de<br><span class="title-period">{{ period_label }}</span></h1>
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                        <td class="header-image-cell" width="206" align="right" valign="top">
+                          <img class="header-image" src="https://storage.googleapis.com/vetta-email-asssets/header.png" width="206" height="272" alt="">
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="gap" height="12">&nbsp;</td>
+                </tr>
+
+                <!-- Indicadores -->
+                <tr>
+                  <td>
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td class="kpi" width="278" valign="top" bgcolor="#ffffff">
+                          <p class="kpi-label">Visitantes</p>
+                          <p class="kpi-value">1.842</p>
+                          <p class="kpi-change"><span class="up">&#9650; +12%</span> vs {{ previous_month }}</p>
+                        </td>
+                        <td class="kpi-gap" width="12">&nbsp;</td>
+                        <td class="kpi" width="278" valign="top" bgcolor="#ffffff">
+                          <p class="kpi-label">Novos visitantes</p>
+                          <p class="kpi-value">1.376</p>
+                          <p class="kpi-change"><span class="up">&#9650; +9%</span> vs {{ previous_month }}</p>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="gap" colspan="3" height="12">&nbsp;</td>
+                      </tr>
+                      <tr>
+                        <td class="kpi" width="278" valign="top" bgcolor="#ffffff">
+                          <p class="kpi-label">Visitas</p>
+                          <p class="kpi-value">2.415</p>
+                          <p class="kpi-change"><span class="up">&#9650; +11%</span> vs {{ previous_month }}</p>
+                        </td>
+                        <td class="kpi-gap" width="12">&nbsp;</td>
+                        <td class="kpi" width="278" valign="top" bgcolor="#ffffff">
+                          <p class="kpi-label">Páginas vistas</p>
+                          <p class="kpi-value">6.038</p>
+                          <p class="kpi-change"><span class="down">&#9660; &minus;5%</span> vs {{ previous_month }}</p>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="gap" colspan="3" height="12">&nbsp;</td>
+                      </tr>
+                      <tr>
+                        <td class="kpi" width="278" valign="top" bgcolor="#ffffff">
+                          <p class="kpi-label">Tempo médio por visita</p>
+                          <p class="kpi-value">1min 52s</p>
+                          <p class="kpi-change"><span class="up">&#9650; +8%</span> vs {{ previous_month }}</p>
+                        </td>
+                        <td class="kpi-gap" width="12">&nbsp;</td>
+                        <td class="kpi" width="278" valign="top" bgcolor="#ffffff">
+                          <p class="kpi-label">Taxa de engajamento</p>
+                          <p class="kpi-value">62,4%</p>
+                          <p class="kpi-change"><span class="down">&#9660; &minus;1,9 ponto</span> vs {{ previous_month }}</p>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="gap" height="12">&nbsp;</td>
+                </tr>
+
+                <!-- Ranking: páginas mais vistas -->
+                <tr>
+                  <td class="card" bgcolor="#ffffff">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td>
+                          <h2 class="section-title">Páginas mais vistas</h2>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="item">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="item-label" align="left" valign="top">/ (página inicial)</td>
+                              <td class="item-value" align="right" valign="top">2.104</td>
+                            </tr>
+                          </table>
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="bar" width="100%" height="8" bgcolor="#ff480a">&nbsp;</td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="item">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="item-label" align="left" valign="top">/tratamentos</td>
+                              <td class="item-value" align="right" valign="top">968</td>
+                            </tr>
+                          </table>
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="bar" width="46%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
+                              <td class="bar-rest" width="54%" height="8">&nbsp;</td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="item">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="item-label" align="left" valign="top">/tratamentos/implante-dentario</td>
+                              <td class="item-value" align="right" valign="top">742</td>
+                            </tr>
+                          </table>
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="bar" width="35%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
+                              <td class="bar-rest" width="65%" height="8">&nbsp;</td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="item">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="item-label" align="left" valign="top">/agendar-consulta</td>
+                              <td class="item-value" align="right" valign="top">586</td>
+                            </tr>
+                          </table>
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="bar" width="28%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
+                              <td class="bar-rest" width="72%" height="8">&nbsp;</td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="item">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="item-label" align="left" valign="top">/equipe</td>
+                              <td class="item-value" align="right" valign="top">391</td>
+                            </tr>
+                          </table>
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="bar" width="19%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
+                              <td class="bar-rest" width="81%" height="8">&nbsp;</td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="gap" height="12">&nbsp;</td>
+                </tr>
+
+                <!-- Ranking: de onde vieram as visitas -->
+                <tr>
+                  <td class="card" bgcolor="#ffffff">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td>
+                          <h2 class="section-title">De onde vieram as visitas</h2>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="item">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="item-label" align="left" valign="top">Busca orgânica</td>
+                              <td class="item-value" align="right" valign="top">1.087</td>
+                            </tr>
+                          </table>
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="bar" width="100%" height="8" bgcolor="#ff480a">&nbsp;</td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="item">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="item-label" align="left" valign="top">Direto</td>
+                              <td class="item-value" align="right" valign="top">512</td>
+                            </tr>
+                          </table>
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="bar" width="47%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
+                              <td class="bar-rest" width="53%" height="8">&nbsp;</td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="item">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="item-label" align="left" valign="top">Redes sociais</td>
+                              <td class="item-value" align="right" valign="top">384</td>
+                            </tr>
+                          </table>
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="bar" width="35%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
+                              <td class="bar-rest" width="65%" height="8">&nbsp;</td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="item">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="item-label" align="left" valign="top">Busca paga</td>
+                              <td class="item-value" align="right" valign="top">236</td>
+                            </tr>
+                          </table>
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="bar" width="22%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
+                              <td class="bar-rest" width="78%" height="8">&nbsp;</td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="item">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="item-label" align="left" valign="top">Sites de referência</td>
+                              <td class="item-value" align="right" valign="top">128</td>
+                            </tr>
+                          </table>
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="bar" width="12%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
+                              <td class="bar-rest" width="88%" height="8">&nbsp;</td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="item">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="item-label" align="left" valign="top">E-mail</td>
+                              <td class="item-value" align="right" valign="top">68</td>
+                            </tr>
+                          </table>
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="bar" width="6%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
+                              <td class="bar-rest" width="94%" height="8">&nbsp;</td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="gap" height="12">&nbsp;</td>
+                </tr>
+
+                <!-- Ranking: dispositivos -->
+                <tr>
+                  <td class="card" bgcolor="#ffffff">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td>
+                          <h2 class="section-title">Dispositivos</h2>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="item">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="item-label" align="left" valign="top">Celular</td>
+                              <td class="item-value" align="right" valign="top">1.691</td>
+                            </tr>
+                          </table>
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="bar" width="100%" height="8" bgcolor="#ff480a">&nbsp;</td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="item">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="item-label" align="left" valign="top">Computador</td>
+                              <td class="item-value" align="right" valign="top">652</td>
+                            </tr>
+                          </table>
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="bar" width="39%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
+                              <td class="bar-rest" width="61%" height="8">&nbsp;</td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="item">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="item-label" align="left" valign="top">Tablet</td>
+                              <td class="item-value" align="right" valign="top">72</td>
+                            </tr>
+                          </table>
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td class="bar" width="4%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
+                              <td class="bar-rest" width="96%" height="8">&nbsp;</td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="gap" height="12">&nbsp;</td>
+                </tr>
+
+                <!-- Rodapé -->
+                <tr>
+                  <td class="footer" bgcolor="#22201e">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td class="message" colspan="2"><span class="message-muted">Dúvidas?</span><br>É só responder este email.</td>
+                      </tr>
+                      <tr>
+                        <td class="agency" align="left" valign="top">Vetta Sites</td>
+                        <td class="site" align="right" valign="top"><a class="site-link" href="https://vettasites.com.br">vettasites.com.br</a></td>
+                      </tr>
+                      <tr>
+                        <td colspan="2">
+                          <img class="footer-logo" src="https://storage.googleapis.com/vetta-email-asssets/footer-logo.png" width="504" height="87" alt="Vetta Sites">
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
