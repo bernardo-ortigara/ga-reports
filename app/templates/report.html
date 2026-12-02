@@ -33,6 +33,7 @@
     .kpi-change { font-size: 13px; line-height: 18px; color: #5f5b56; }
     .up { font-weight: bold; color: #17753a; }
     .down { font-weight: bold; color: #b3122b; }
+    .flat { font-weight: bold; color: #5f5b56; }
 
     .card { padding: 28px 28px 32px 28px; background-color: #ffffff; border-radius: 20px; }
     .section-title { font-size: 20px; line-height: 26px; font-weight: bold; color: #22201e; }
@@ -109,51 +110,25 @@
                 <tr>
                   <td>
                     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      {% for row in kpis|batch(2) %}
                       <tr>
+                        {% for kpi in row %}
                         <td class="kpi" width="278" valign="top" bgcolor="#ffffff">
-                          <p class="kpi-label">Visitantes</p>
-                          <p class="kpi-value">1.842</p>
-                          <p class="kpi-change"><span class="up">&#9650; +12%</span> vs {{ previous_month }}</p>
+                          <p class="kpi-label">{{ kpi.label }}</p>
+                          <p class="kpi-value">{{ kpi.value }}</p>
+                          <p class="kpi-change"><span class="{{ kpi.direction }}">{% if kpi.direction == "up" %}&#9650;{% elif kpi.direction == "down" %}&#9660;{% else %}={% endif %} {{ kpi.change }}</span> vs {{ previous_month }}</p>
                         </td>
+                        {% if not loop.last %}
                         <td class="kpi-gap" width="12">&nbsp;</td>
-                        <td class="kpi" width="278" valign="top" bgcolor="#ffffff">
-                          <p class="kpi-label">Novos visitantes</p>
-                          <p class="kpi-value">1.376</p>
-                          <p class="kpi-change"><span class="up">&#9650; +9%</span> vs {{ previous_month }}</p>
-                        </td>
+                        {% endif %}
+                        {% endfor %}
                       </tr>
+                      {% if not loop.last %}
                       <tr>
                         <td class="gap" colspan="3" height="12">&nbsp;</td>
                       </tr>
-                      <tr>
-                        <td class="kpi" width="278" valign="top" bgcolor="#ffffff">
-                          <p class="kpi-label">Visitas</p>
-                          <p class="kpi-value">2.415</p>
-                          <p class="kpi-change"><span class="up">&#9650; +11%</span> vs {{ previous_month }}</p>
-                        </td>
-                        <td class="kpi-gap" width="12">&nbsp;</td>
-                        <td class="kpi" width="278" valign="top" bgcolor="#ffffff">
-                          <p class="kpi-label">Páginas vistas</p>
-                          <p class="kpi-value">6.038</p>
-                          <p class="kpi-change"><span class="down">&#9660; &minus;5%</span> vs {{ previous_month }}</p>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="gap" colspan="3" height="12">&nbsp;</td>
-                      </tr>
-                      <tr>
-                        <td class="kpi" width="278" valign="top" bgcolor="#ffffff">
-                          <p class="kpi-label">Tempo médio por visita</p>
-                          <p class="kpi-value">1min 52s</p>
-                          <p class="kpi-change"><span class="up">&#9650; +8%</span> vs {{ previous_month }}</p>
-                        </td>
-                        <td class="kpi-gap" width="12">&nbsp;</td>
-                        <td class="kpi" width="278" valign="top" bgcolor="#ffffff">
-                          <p class="kpi-label">Taxa de engajamento</p>
-                          <p class="kpi-value">62,4%</p>
-                          <p class="kpi-change"><span class="down">&#9660; &minus;1,9 ponto</span> vs {{ previous_month }}</p>
-                        </td>
-                      </tr>
+                      {% endif %}
+                      {% endfor %}
                     </table>
                   </td>
                 </tr>
