@@ -145,85 +145,28 @@
                           <h2 class="section-title">Páginas mais vistas</h2>
                         </td>
                       </tr>
+                      {% for item in top_pages %}
                       <tr>
                         <td class="item">
                           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                             <tr>
-                              <td class="item-label" align="left" valign="top">/ (página inicial)</td>
-                              <td class="item-value" align="right" valign="top">2.104</td>
+                              <td class="item-label" align="left" valign="top">{{ item.label }}</td>
+                              <td class="item-value" align="right" valign="top">{{ item.value }}</td>
                             </tr>
                           </table>
                           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                             <tr>
-                              <td class="bar" width="100%" height="8" bgcolor="#ff480a">&nbsp;</td>
+                              {% if item.share > 0 %}
+                              <td class="bar" width="{{ item.share }}%" height="8" bgcolor="{{ '#ff480a' if loop.first else '#d3ccc4' }}">&nbsp;</td>
+                              {% endif %}
+                              {% if item.share < 100 %}
+                              <td class="bar-rest" width="{{ 100 - item.share }}%" height="8">&nbsp;</td>
+                              {% endif %}
                             </tr>
                           </table>
                         </td>
                       </tr>
-                      <tr>
-                        <td class="item">
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="item-label" align="left" valign="top">/tratamentos</td>
-                              <td class="item-value" align="right" valign="top">968</td>
-                            </tr>
-                          </table>
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="bar" width="46%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
-                              <td class="bar-rest" width="54%" height="8">&nbsp;</td>
-                            </tr>
-                          </table>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="item">
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="item-label" align="left" valign="top">/tratamentos/implante-dentario</td>
-                              <td class="item-value" align="right" valign="top">742</td>
-                            </tr>
-                          </table>
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="bar" width="35%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
-                              <td class="bar-rest" width="65%" height="8">&nbsp;</td>
-                            </tr>
-                          </table>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="item">
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="item-label" align="left" valign="top">/agendar-consulta</td>
-                              <td class="item-value" align="right" valign="top">586</td>
-                            </tr>
-                          </table>
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="bar" width="28%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
-                              <td class="bar-rest" width="72%" height="8">&nbsp;</td>
-                            </tr>
-                          </table>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="item">
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="item-label" align="left" valign="top">/equipe</td>
-                              <td class="item-value" align="right" valign="top">391</td>
-                            </tr>
-                          </table>
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="bar" width="19%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
-                              <td class="bar-rest" width="81%" height="8">&nbsp;</td>
-                            </tr>
-                          </table>
-                        </td>
-                      </tr>
+                      {% endfor %}
                     </table>
                   </td>
                 </tr>
@@ -240,101 +183,28 @@
                           <h2 class="section-title">De onde vieram as visitas</h2>
                         </td>
                       </tr>
+                      {% for item in channels %}
                       <tr>
                         <td class="item">
                           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                             <tr>
-                              <td class="item-label" align="left" valign="top">Busca orgânica</td>
-                              <td class="item-value" align="right" valign="top">1.087</td>
+                              <td class="item-label" align="left" valign="top">{{ item.label }}</td>
+                              <td class="item-value" align="right" valign="top">{{ item.value }}</td>
                             </tr>
                           </table>
                           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                             <tr>
-                              <td class="bar" width="100%" height="8" bgcolor="#ff480a">&nbsp;</td>
+                              {% if item.share > 0 %}
+                              <td class="bar" width="{{ item.share }}%" height="8" bgcolor="{{ '#ff480a' if loop.first else '#d3ccc4' }}">&nbsp;</td>
+                              {% endif %}
+                              {% if item.share < 100 %}
+                              <td class="bar-rest" width="{{ 100 - item.share }}%" height="8">&nbsp;</td>
+                              {% endif %}
                             </tr>
                           </table>
                         </td>
                       </tr>
-                      <tr>
-                        <td class="item">
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="item-label" align="left" valign="top">Direto</td>
-                              <td class="item-value" align="right" valign="top">512</td>
-                            </tr>
-                          </table>
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="bar" width="47%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
-                              <td class="bar-rest" width="53%" height="8">&nbsp;</td>
-                            </tr>
-                          </table>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="item">
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="item-label" align="left" valign="top">Redes sociais</td>
-                              <td class="item-value" align="right" valign="top">384</td>
-                            </tr>
-                          </table>
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="bar" width="35%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
-                              <td class="bar-rest" width="65%" height="8">&nbsp;</td>
-                            </tr>
-                          </table>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="item">
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="item-label" align="left" valign="top">Busca paga</td>
-                              <td class="item-value" align="right" valign="top">236</td>
-                            </tr>
-                          </table>
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="bar" width="22%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
-                              <td class="bar-rest" width="78%" height="8">&nbsp;</td>
-                            </tr>
-                          </table>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="item">
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="item-label" align="left" valign="top">Sites de referência</td>
-                              <td class="item-value" align="right" valign="top">128</td>
-                            </tr>
-                          </table>
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="bar" width="12%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
-                              <td class="bar-rest" width="88%" height="8">&nbsp;</td>
-                            </tr>
-                          </table>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="item">
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="item-label" align="left" valign="top">E-mail</td>
-                              <td class="item-value" align="right" valign="top">68</td>
-                            </tr>
-                          </table>
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="bar" width="6%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
-                              <td class="bar-rest" width="94%" height="8">&nbsp;</td>
-                            </tr>
-                          </table>
-                        </td>
-                      </tr>
+                      {% endfor %}
                     </table>
                   </td>
                 </tr>
@@ -351,53 +221,28 @@
                           <h2 class="section-title">Dispositivos</h2>
                         </td>
                       </tr>
+                      {% for item in devices %}
                       <tr>
                         <td class="item">
                           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                             <tr>
-                              <td class="item-label" align="left" valign="top">Celular</td>
-                              <td class="item-value" align="right" valign="top">1.691</td>
+                              <td class="item-label" align="left" valign="top">{{ item.label }}</td>
+                              <td class="item-value" align="right" valign="top">{{ item.value }}</td>
                             </tr>
                           </table>
                           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                             <tr>
-                              <td class="bar" width="100%" height="8" bgcolor="#ff480a">&nbsp;</td>
+                              {% if item.share > 0 %}
+                              <td class="bar" width="{{ item.share }}%" height="8" bgcolor="{{ '#ff480a' if loop.first else '#d3ccc4' }}">&nbsp;</td>
+                              {% endif %}
+                              {% if item.share < 100 %}
+                              <td class="bar-rest" width="{{ 100 - item.share }}%" height="8">&nbsp;</td>
+                              {% endif %}
                             </tr>
                           </table>
                         </td>
                       </tr>
-                      <tr>
-                        <td class="item">
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="item-label" align="left" valign="top">Computador</td>
-                              <td class="item-value" align="right" valign="top">652</td>
-                            </tr>
-                          </table>
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="bar" width="39%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
-                              <td class="bar-rest" width="61%" height="8">&nbsp;</td>
-                            </tr>
-                          </table>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="item">
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="item-label" align="left" valign="top">Tablet</td>
-                              <td class="item-value" align="right" valign="top">72</td>
-                            </tr>
-                          </table>
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                            <tr>
-                              <td class="bar" width="4%" height="8" bgcolor="#d3ccc4">&nbsp;</td>
-                              <td class="bar-rest" width="96%" height="8">&nbsp;</td>
-                            </tr>
-                          </table>
-                        </td>
-                      </tr>
+                      {% endfor %}
                     </table>
                   </td>
                 </tr>
