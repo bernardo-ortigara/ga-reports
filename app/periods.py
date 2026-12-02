@@ -2,6 +2,11 @@ import calendar
 from dataclasses import dataclass
 from datetime import date
 
+MONTH_NAMES_PT = [
+    "janeiro", "fevereiro", "março", "abril", "maio", "junho",
+    "julho", "agosto", "setembro", "outubro", "novembro", "dezembro",
+]
+
 @dataclass(frozen=True)
 class Period:
     year: int
@@ -28,3 +33,11 @@ class Period:
     @property
     def key(self) -> str:
         return f"{self.year}-{self.month:02d}"
+
+    @property
+    def month_name(self) -> str:
+        return MONTH_NAMES_PT[self.month - 1]
+
+    @property
+    def label(self) -> str:
+        return f"{self.month_name} de {self.year}"
