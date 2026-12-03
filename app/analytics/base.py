@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
-from app.periods import Period
+from app.reporting.periods import Period
 
 @dataclass
 class Totals:

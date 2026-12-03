@@ -1,7 +1,7 @@
 from app.analytics.base import RankedItem
 from app.analytics.fake import FakeAnalyticsProvider
-from app.periods import Period
-from app.report import build_context, build_ranking, render_report
+from app.reporting.periods import Period
+from app.reporting.report import build_context, build_ranking, render_report
 
 
 def test_ranking_bar_is_proportional_to_the_first_item():

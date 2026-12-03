@@ -1,4 +1,4 @@
-from app.formatting import compute_change, format_duration, format_number, format_percent
+from app.reporting.formatting import compute_change, format_duration, format_number, format_percent
 
 
 def test_format_number_uses_dot_as_thousands_separator():

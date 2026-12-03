@@ -1,6 +1,6 @@
 from datetime import date
 
-from app.periods import Period
+from app.reporting.periods import Period
 
 
 def test_previous_month_in_the_middle_of_the_year():

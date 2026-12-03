@@ -1,8 +1,8 @@
 from app.analytics.fake import FakeAnalyticsProvider
 from app.config import get_env
 from app.mailer import Mailer
-from app.periods import Period
-from app.report import build_context, render_report
+from app.reporting.periods import Period
+from app.reporting.report import build_context, render_report
 
 
 def main() -> None:
