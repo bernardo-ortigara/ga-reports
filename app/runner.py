@@ -4,6 +4,7 @@ from app.mailer import Mailer
 from app.reporting.periods import Period
 from app.reporting.report import build_context, render_report
 from dataclasses import dataclass
+from html import escape
 
 @dataclass
 class ClientResult:
@@ -34,6 +35,17 @@ class ReportRunner:
                 message = f"{type(error).__name__}: {error}"
                 results.append(ClientResult(client.name, success=False, error=message))
         return results
+
+    def send_summary(self, results: list[ClientResult], period: Period, admin_email: str) -> None:
+        sent = [r for r in results if r.success]
+        failed = [r for r in results if not r.success]
+
+        lines = [f"<p>✅ {escape(r.client_name)}</p>" for r in sent]
+        lines += [f"<p>❌ {escape(r.client_name)}: {escape(r.error)}</p>" for r in failed]
+
+        subject = f"[GA Reports] {period.label}: {len(sent)} enviados, {len(failed)} falharam"
+        html = f"<h2>Relatórios de {period.label}</h2>" + "".join(lines)
+        self.mailer.send(to=[admin_email], subject=subject, html=html)
 
     
 
