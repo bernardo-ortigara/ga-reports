@@ -8,8 +8,19 @@ from app.mailer import Mailer
 from app.reporting.periods import Period
 from app.runner import ReportRunner
 
+import argparse
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Envia os relatórios mensais do GA4.")
+    parser.add_argument("--month", help="Mês do relatório, no formato AAAA-MM. Padrão: o mês anterior.")
+    return parser.parse_args()
+
 def main() -> None:
-    period = Period.previous_month(date.today())
+    args = parse_args()
+    if args.month:
+        period = Period.parse(args.month)
+    else:
+        period = Period.previous_month(date.today())
 
     mailer = Mailer(api_key=get_env("RESEND_API_KEY"), sender=get_env("EMAIL_FROM"))
     runner = ReportRunner(provider=get_provider(), mailer=mailer)
