@@ -1,8 +1,8 @@
 from sqlalchemy import select
 
 from app.config import get_env
-from app.database import SessionLocal
-from app.models import Client, Recipient
+from app.db.database import SessionLocal
+from app.db.models import Client, Recipient
 
 DEMO_CLIENTS = [
     {"name": "Padaria do João (demo)", "slug": "demo-padaria", "ga_property_id": "111111111"},

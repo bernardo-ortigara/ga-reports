@@ -1,5 +1,5 @@
 from app.analytics.base import AnalyticsProvider, RankedItem, ReportData, Totals
-from app.periods import Period
+from app.reporting.periods import Period
 
 
 class FakeAnalyticsProvider(AnalyticsProvider):

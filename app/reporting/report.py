@@ -3,7 +3,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from app.analytics.base import RankedItem, ReportData
-from app.formatting import compute_change, format_duration, format_number, format_percent
+from app.reporting.formatting import compute_change, format_duration, format_number, format_percent
 
 import css_inline
 

@@ -2,7 +2,7 @@ import pytest
 
 from app.analytics.base import AnalyticsProvider, ReportData
 from app.analytics.fake import FakeAnalyticsError, FakeAnalyticsProvider
-from app.periods import Period
+from app.reporting.periods import Period
 
 
 def test_fake_provider_follows_the_contract():
