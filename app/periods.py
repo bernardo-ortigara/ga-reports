@@ -2,6 +2,7 @@ import calendar
 from dataclasses import dataclass
 from datetime import date
 
+
 MONTH_NAMES_PT = [
     "janeiro", "fevereiro", "março", "abril", "maio", "junho",
     "julho", "agosto", "setembro", "outubro", "novembro", "dezembro",
