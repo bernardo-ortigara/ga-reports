@@ -42,3 +42,8 @@ class Period:
     @property
     def label(self) -> str:
         return f"{self.month_name} de {self.year}"
+
+    @classmethod
+    def parse(cls, value: str) -> "Period":
+        year, month = value.split("-")
+        return cls(year=int(year), month=int(month))
