@@ -1,7 +1,5 @@
 from datetime import date
 
-from dotenv import parser
-
 from app.analytics.factory import get_provider
 from app.config import get_env
 from app.db.database import SessionLocal
@@ -9,6 +7,8 @@ from app.db.queries import list_active_clients
 from app.mailer import Mailer
 from app.reporting.periods import Period
 from app.runner import ReportRunner
+
+import sys
 
 import argparse
 
@@ -41,6 +41,8 @@ def main() -> None:
         status = "✅" if result.success else "❌"
         print(status, result.client_name, result.error or "")
 
+    if any(not result.sucess for result in results):
+        sys.exit(1)
 
 if __name__ == "__main__":
     main()
