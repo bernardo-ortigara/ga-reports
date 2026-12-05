@@ -1,5 +1,7 @@
 from datetime import date
 
+from dotenv import parser
+
 from app.analytics.factory import get_provider
 from app.config import get_env
 from app.db.database import SessionLocal
@@ -13,6 +15,7 @@ import argparse
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Envia os relatórios mensais do GA4.")
     parser.add_argument("--month", help="Mês do relatório, no formato AAAA-MM. Padrão: o mês anterior.")
+    parser.add_argument("--client", help="Slug de um cliente, para enviar só para ele.")
     return parser.parse_args()
 
 def main() -> None:
@@ -26,7 +29,10 @@ def main() -> None:
     runner = ReportRunner(provider=get_provider(), mailer=mailer)
 
     with SessionLocal() as session:
-        clients = list_active_clients(session)
+        clients = list_active_clients(session, slug=args.client)
+        if not clients:
+            print("Nenhum cliente ativo encontrado.")
+            return
         results = runner.run(clients, period)
 
     runner.send_summary(results, period, admin_email=get_env("ADMIN_EMAIL"))
