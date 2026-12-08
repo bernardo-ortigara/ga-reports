@@ -1,16 +1,17 @@
-from sqlalchemy import select
-from sqlalchemy.orm import Session
-from app.db.models import Client, ReportRun, RunStatus
-
-from app.db.models import Client
-
 from datetime import datetime, timezone
 
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.db.models import Client, ReportRun, RunStatus
+
+
 def list_active_clients(session: Session, slug: str | None = None) -> list[Client]:
-    statement = select(Client).where(Client.active == True).order_by(Client.name)
+    statement = select(Client).where(Client.active).order_by(Client.name)
     if slug:
         statement = statement.where(Client.slug == slug)
     return list(session.scalars(statement))
+
 
 def get_report_run(session: Session, client_id: int, period_key: str) -> ReportRun | None:
     statement = select(ReportRun).where(ReportRun.client_id == client_id, ReportRun.period == period_key)
@@ -20,6 +21,7 @@ def get_report_run(session: Session, client_id: int, period_key: str) -> ReportR
 def was_report_sent(session: Session, client_id: int, period_key: str) -> bool:
     run = get_report_run(session, client_id, period_key)
     return run is not None and run.status == RunStatus.SENT
+
 
 def save_report_run(
     session: Session,
@@ -41,6 +43,3 @@ def save_report_run(
     run.attempted_at = now
     run.sent_at = now if status == RunStatus.SENT else None
     session.commit()
-
-
-
