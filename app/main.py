@@ -7,6 +7,7 @@ from app.db.queries import list_active_clients
 from app.mailer import Mailer
 from app.reporting.periods import Period
 from app.runner import ReportRunner
+from app.db.history import ReportHistory
 
 
 import sys
@@ -17,6 +18,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Envia os relatórios mensais do GA4.")
     parser.add_argument("--month", help="Mês do relatório, no formato AAAA-MM. Padrão: o mês anterior.")
     parser.add_argument("--client", help="Slug de um cliente, para enviar só para ele.")
+    parser.add_argument("--force", action="store_true", help="Reenvia mesmo para quem já recebeu o relatório do mês.")
     return parser.parse_args()
 
 def main() -> None:
@@ -33,19 +35,19 @@ def main() -> None:
         )
 
     mailer = Mailer(api_key=get_env("RESEND_API_KEY"), sender=get_env("EMAIL_FROM"), override=override)
-    runner = ReportRunner(provider=get_provider(), mailer=mailer)
 
     with SessionLocal() as session:
+        runner = ReportRunner(provider=get_provider(), mailer=mailer, history=ReportHistory(session))
         clients = list_active_clients(session, slug=args.client)
         if not clients:
             print("Nenhum cliente ativo encontrado.")
             return
-        results = runner.run(clients, period)
+        results = runner.run(clients, period, force=args.force)
 
     runner.send_summary(results, period, admin_email=get_env("ADMIN_EMAIL"))
 
     for result in results:
-        status = "✅" if result.success else "❌"
+        status = "⏭️" if result.skipped else ("✅" if result.success else "❌")
         print(status, result.client_name, result.error or "")
 
     if any(not result.success for result in results):
