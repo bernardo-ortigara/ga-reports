@@ -2,19 +2,19 @@
 
 Automação que envia, todo mês, um relatório do Google Analytics 4 para cada cliente de uma agência de sites.
 
-![Exemplo do email](docs/email-preview.png)
-
 ## Como funciona
 
 Todo dia 5, às 9h, um job no Google Cloud busca os clientes no banco, consulta os números do mês anterior no Google Analytics, monta um email em HTML e envia. No fim, a agência recebe um resumo com quem recebeu e quem falhou.
 
 ```mermaid
 flowchart LR
-    Scheduler["Cloud Scheduler<br/>dia 5, às 9h"] --> Job["Cloud Run Job"]
-    Job --> DB[("Postgres")]
-    Job --> GA4["Google Analytics"]
-    Job --> Resend["Resend"]
-    GitHub["GitHub Actions"] -->|deploy| Job
+    Scheduler["Cloud Scheduler<br/>dia 5, às 9h"] --> Job["Cloud Run Job<br/>imagem Docker"]
+    Secrets["Secret Manager"] -.-> Job
+    Job --> DB[("Postgres<br/>Neon")]
+    Job --> GA4["Google Analytics<br/>Data API"]
+    Job --> Resend["Resend<br/>envio de email"]
+    GitHub["GitHub Actions<br/>CI/CD"] -->|imagem nova| Registry["Artifact Registry"]
+    Registry --> Job
 ```
 
 ## Destaques
