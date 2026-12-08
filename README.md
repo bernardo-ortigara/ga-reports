@@ -41,3 +41,19 @@ flowchart LR
 | `app/reporting/` | Período, formatação e o template do email (Jinja2) |
 | `app/db/` | Modelos, consultas e o histórico de envios |
 | `app/mailer.py` | Envio pelo Resend, com o redirecionamento de testes |
+
+## Decisões técnicas
+
+**Nunca enviar o mesmo relatório duas vezes.** Cada envio fica registrado na tabela `report_runs`, com uma restrição única por cliente e mês. Antes de enviar, o sistema confere o histórico: quem já recebeu é pulado, e quem falhou é tentado de novo. Rodar o job duas vezes tem o mesmo efeito que rodar uma vez (idempotência). Para reenviar de propósito, existe o `--force`.
+
+**Uma falha não derruba as outras.** Cada cliente é processado dentro do seu próprio `try/except`. No fim, a agência recebe um resumo com o motivo de cada falha, e o programa termina com código de erro, o que faz o Cloud Run marcar a execução como falha.
+
+**Fonte de dados plugável.** O resto do sistema depende só do contrato `AnalyticsProvider` (uma classe abstrata), e não do Google Analytics diretamente. Em desenvolvimento e nos testes, um provedor falso gera os números; em produção, o provedor do GA4. A troca é feita por uma variável de ambiente.
+
+**Testes sem banco, sem email e sem rede.** O runner recebe o provedor, o mailer e o histórico de fora (injeção de dependência). Nos testes, eles são substituídos por versões falsas que só registram o que aconteceu.
+
+**Impossível mandar email de teste para um cliente real.** Fora de produção, a variável `EMAIL_OVERRIDE` é obrigatória e redireciona todos os envios para um endereço só. Para conferir um relatório sem enviar nada, existe o `--dry-run`, que salva os emails como arquivos HTML.
+
+**Nenhuma chave guardada.** Em produção, o job roda como uma service account, que lê as senhas do Secret Manager. O GitHub Actions faz o deploy por Workload Identity Federation: a cada execução, troca um token temporário do GitHub por uma permissão que expira em uma hora. Cada identidade tem só as permissões de que precisa.
+
+**Banco de testes separado do de produção.** A máquina local usa o branch `development`, e o Google Cloud usa o `production`. A estrutura do banco é versionada com migrations do Alembic.
