@@ -30,6 +30,7 @@ def save_report_run(
     status: RunStatus,
     email_id: str | None = None,
     error: str | None = None,
+    pdf_path: str | None = None,
 ) -> None:
     run = get_report_run(session, client_id, period_key)
     if run is None:
@@ -39,6 +40,7 @@ def save_report_run(
     now = datetime.now(timezone.utc)
     run.status = status
     run.email_id = email_id
+    run.pdf_path = pdf_path
     run.error = error[:2000] if error else None
     run.attempted_at = now
     run.sent_at = now if status == RunStatus.SENT else None

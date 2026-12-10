@@ -24,7 +24,7 @@ class NoHistory:
     def was_sent(self, client_id: int, period_key: str) -> bool:
         return False
 
-    def record_sent(self, client_id: int, period_key: str, email_id: str) -> None:
+    def record_sent(self, client_id: int, period_key: str, email_id: str, pdf_path: str | None = None) -> None:
         pass
 
     def record_failed(self, client_id: int, period_key: str, error: str) -> None:
