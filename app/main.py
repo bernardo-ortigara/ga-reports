@@ -10,6 +10,8 @@ from app.reporting.periods import Period
 from app.runner import ReportRunner
 from app.db.history import ReportHistory
 from app.dry_run import FileMailer, NoHistory
+from app.storage.gcs import GCSReportStorage
+from app.storage.local import LocalReportStorage
 
 
 import sys
@@ -33,6 +35,7 @@ def main() -> None:
 
     if args.dry_run:
         mailer = FileMailer(Path("output/dry-run"))
+        storage = LocalReportStorage(Path("output/dry-run"))
     else:
         override = get_optional_env("EMAIL_OVERRIDE")
         if get_env("ENVIRONMENT") != "production" and not override:
@@ -40,10 +43,11 @@ def main() -> None:
                 "Fora de produção, defina EMAIL_OVERRIDE no .env para não enviar emails a clientes reais."
             )
         mailer = Mailer(api_key=get_env("RESEND_API_KEY"), sender=get_env("EMAIL_FROM"), override=override)
+        storage = GCSReportStorage(get_env("REPORTS_BUCKET"))
 
     with SessionLocal() as session:
         history = NoHistory() if args.dry_run else ReportHistory(session)
-        runner = ReportRunner(provider=get_provider(), mailer=mailer, history=history)
+        runner = ReportRunner(provider=get_provider(), mailer=mailer, history=history, storage=storage)
         clients = list_active_clients(session, slug=args.client)
         if not clients:
             print("Nenhum cliente ativo encontrado.")
