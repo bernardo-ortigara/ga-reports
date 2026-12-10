@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from app.db.models import Client, ReportRun, RunStatus
 
@@ -45,3 +45,19 @@ def save_report_run(
     run.attempted_at = now
     run.sent_at = now if status == RunStatus.SENT else None
     session.commit()
+
+def list_clients(session: Session) -> list[Client]:
+    statement = (
+        select(Client)
+        .options(selectinload(Client.recipients))
+        .orderby(Client.name)
+    )
+    return list(session.scalars(statement))
+
+def get_client(session: Session, client_id: int) -> Client | None:
+    statement = (
+        select(Client)
+        .options(selectinload(Client.recipients))
+        .where(Client.id == client_id)
+    )
+    return session.scalar(statement)
