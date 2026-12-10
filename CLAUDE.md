@@ -12,8 +12,9 @@ In progress (phase 2): an internal web interface for the agency team.
 - One isolated install per agency (own database, job and infra).
   Never multi-tenant.
 
-Design: Figma file https://www.figma.com/design/iicnwW9sPEh3je95PKxY9M/GA-Reports?t=trwerJ5Tlp1Ow9tS-1
+Design: Figma file https://www.figma.com/design/iicnwW9sPEh3je95PKxY9M/GA-Reports
 Screens (frame names): Login, Clientes, Cliente, Histórico, Pré-visualizar.
+States are extra frames named "<Screen> / <State>".
 
 ## Commands
 
