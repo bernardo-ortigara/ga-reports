@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import select
+from sqlalchemy import and_, func, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.db.models import Client, ReportRun, RunStatus
@@ -61,3 +61,23 @@ def get_client(session: Session, client_id: int) -> Client | None:
         .where(Client.id == client_id)
     )
     return session.scalar(statement)
+
+
+def get_last_runs(session: Session, client_ids: list[int]) -> dict[int, ReportRun]:
+    """Return each client's report run with the highest period, any status.
+
+    One query for any number of clients. Clients with no runs are left out.
+    """
+    if not client_ids:
+        return {}
+    latest = (
+        select(ReportRun.client_id, func.max(ReportRun.period).label("period"))
+        .where(ReportRun.client_id.in_(client_ids))
+        .group_by(ReportRun.client_id)
+        .subquery()
+    )
+    statement = select(ReportRun).join(
+        latest,
+        and_(ReportRun.client_id == latest.c.client_id, ReportRun.period == latest.c.period),
+    )
+    return {run.client_id: run for run in session.scalars(statement)}
