@@ -22,5 +22,6 @@ def read_clients(session: SessionDep):
 def read_client(client_id: int, session: SessionDep):
     client = get_client(session, client_id)
     if not client:
-        raise HTTPException(status_code=404, detail="Client not found")
+        raise HTTPException(status_code=404, detail="Cliente não encontrado")
     return client
+
