@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // The root CLAUDE.md is the only agent file: stop `next dev` from
+  // recreating web/AGENTS.md.
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
