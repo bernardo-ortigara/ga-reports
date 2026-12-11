@@ -27,6 +27,8 @@ Run everything from the repo root, with the venv active
   (saves HTML to `output/dry-run/`; options: `--month 2026-11`, `--client <slug>`)
 - Apply migrations: `alembic upgrade head`
 - Demo data: `python -m scripts.seed_demo`
+- Run the API: `uvicorn api.main:app --reload` (interactive docs at
+  http://127.0.0.1:8000/docs; needs `WEB_ORIGIN` in `.env`)
 
 The local `.env` points to the Neon `development` branch. Never point it at `production`.
 Prefer `--dry-run`: a real run records rows in `report_runs`,
@@ -50,6 +52,9 @@ and the history. To change behavior, write a new implementation of the
 contract (like `FileMailer` or `NoHistory`); don't add `if`s inside the runner.
 
 Phase 2: `api/` imports from `app/` and never duplicates its logic.
+Endpoints in `api/main.py`, response schemas in `api/schemas.py`,
+shared dependencies (database session, later the login check) in `api/deps.py`.
+Queries always live in `app/db/queries.py`.
 `web/` never talks to the database; it only calls `api/`.
 
 ## Conventions
