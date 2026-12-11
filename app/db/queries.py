@@ -50,7 +50,7 @@ def list_clients(session: Session) -> list[Client]:
     statement = (
         select(Client)
         .options(selectinload(Client.recipients))
-        .orderby(Client.name)
+        .order_by(Client.name)
     )
     return list(session.scalars(statement))
 
