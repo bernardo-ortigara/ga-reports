@@ -30,6 +30,12 @@ Run everything from the repo root, with the venv active
 - Run the API: `uvicorn api.main:app --reload` (interactive docs at
   http://127.0.0.1:8000/docs; needs `WEB_ORIGIN` in `.env`)
 
+Web app (Node 22, from `web/`):
+
+- Install and run: `cd web && npm install && npm run dev` (http://localhost:3000)
+- Lint: `npm run lint`
+- Build: `npm run build`
+
 The local `.env` points to the Neon `development` branch. Never point it at `production`.
 Prefer `--dry-run`: a real run records rows in `report_runs`,
 and the next run skips those clients.
@@ -56,6 +62,14 @@ Endpoints in `api/main.py`, response schemas in `api/schemas.py`,
 shared dependencies (database session, later the login check) in `api/deps.py`.
 Queries always live in `app/db/queries.py`.
 `web/` never talks to the database; it only calls `api/`.
+
+`web/` is a Next.js app (App Router, Tailwind, shadcn/ui; dark theme only,
+tokens from the Figma "Design system" page in `web/app/globals.css`):
+
+- `web/app/(app)/`: the pages behind the sidebar (login lives outside it)
+- `web/components/`: UI; `web/components/ui/` is shadcn
+- `web/lib/`: server-side helpers
+- `web/` only reaches the API through `web/lib/api.ts`, server-side (added in #37)
 
 ## Conventions
 
