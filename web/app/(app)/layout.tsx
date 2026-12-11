@@ -7,7 +7,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
       <div className="sticky top-0 h-screen w-[250px] shrink-0 py-2.5 pl-2.5">
         <AppSidebar />
       </div>
-      <main className="min-w-0 flex-1 px-9 pt-[42px] pb-10">{children}</main>
+      <main className="flex min-w-0 flex-1 flex-col px-9 pt-[42px] pb-10">{children}</main>
     </div>
   );
 }
