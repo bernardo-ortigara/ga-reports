@@ -1,0 +1,41 @@
+import os
+
+os.environ.setdefault("DATABASE_URL", "sqlite://")
+os.environ.setdefault("WEB_ORIGIN", "http://localhost:3000")
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session
+from sqlalchemy.pool import StaticPool
+
+from api.deps import get_session
+from api.main import app
+from app.db.models import Base, Client, Recipient
+
+
+@pytest.fixture
+def session():
+    engine = create_engine(
+        "sqlite://",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+    Base.metadata.create_all(engine)
+    with Session(engine) as session:
+        session.add_all([
+            Client(
+                id=1, name="Padaria Pão Quente", slug="padaria", ga_property_id="111",
+                recipients=[Recipient(email="contato@padaria.com.br")],
+            ),
+            Client(id=2, name="Studio Pilates Leve", slug="pilates", ga_property_id="222", active=False),
+        ])
+        session.commit()
+        yield session
+
+
+@pytest.fixture
+def api(session):
+    app.dependency_overrides[get_session] = lambda: session
+    yield TestClient(app)
+    app.dependency_overrides.clear()
