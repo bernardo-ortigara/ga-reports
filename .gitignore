@@ -1,6 +1,7 @@
 .venv/
 .env
-*.json
+/*.json
+.claude/settings.local.json
 __pycache__/
 output/
 .pytest_cache/
