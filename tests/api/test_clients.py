@@ -27,3 +27,10 @@ def test_get_unknown_client_returns_404(api):
 
     assert response.status_code == 404
     assert response.json() == {"detail": "Cliente não encontrado"}
+
+def test_cors_allows_only_the_web_origin(api):
+    allowed = api.get("/health", headers={"Origin": "http://localhost:3000"})
+    other = api.get("/health", headers={"Origin": "https://site-estranho.com"})
+
+    assert allowed.headers["access-control-allow-origin"] == "http://localhost:3000"
+    assert "access-control-allow-origin" not in other.headers

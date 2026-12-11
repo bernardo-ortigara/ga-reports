@@ -7,7 +7,19 @@ from api.deps import get_session
 from api.schemas import ClientOut
 from app.db.queries import get_client, list_clients
 
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.config import get_env
+
 app = FastAPI(title="GA Reports API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[get_env("WEB_ORIGIN")],
+    allow_methods=["GET", "POST", "PATCH", "DELETE"],
+    allow_headers=["Authorization", "Content-Type"],
+)
+
 SessionDep = Annotated[Session, Depends(get_session)]
 
 @app.get("/health")

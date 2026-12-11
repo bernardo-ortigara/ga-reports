@@ -1,6 +1,7 @@
 import os
 
 os.environ.setdefault("DATABASE_URL", "sqlite://")
+os.environ.setdefault("WEB_ORIGIN", "http://localhost:3000")
 
 import pytest
 from fastapi.testclient import TestClient
