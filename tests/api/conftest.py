@@ -39,12 +39,6 @@ def session():
 
 
 @pytest.fixture
-def api(session):
-    app.dependency_overrides[get_session] = lambda: session
-    yield TestClient(app)
-    app.dependency_overrides.clear()
-
-@pytest.fixture
 def make_token():
     def make(email="equipe@agencia.com", expires_in=300, secret=None):
         payload = {"email": email, "exp": int(time.time()) + expires_in}
