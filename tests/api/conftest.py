@@ -2,6 +2,8 @@ import os
 
 os.environ.setdefault("DATABASE_URL", "sqlite://")
 os.environ.setdefault("WEB_ORIGIN", "http://localhost:3000")
+os.environ.setdefault("API_JWT_SECRET", "test-secret-with-at-least-32-characters")
+os.environ.setdefault("ALLOWED_EMAILS", "equipe@agencia.com")
 
 import pytest
 from fastapi.testclient import TestClient
