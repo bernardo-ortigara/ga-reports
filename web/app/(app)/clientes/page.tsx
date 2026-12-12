@@ -1,29 +1,32 @@
-import { Suspense } from "react";
-
+import { EmptyState } from "@/components/empty-state";
 import { apiFetch } from "@/lib/api";
 import type { Client } from "@/lib/types";
 
-export default function ClientsPage() {
-  return (
-    <>
-      <h1 className="text-title-page">Clientes</h1>
-      <Suspense fallback={<p>Carregando...</p>}>
-        <ClientList />
-      </Suspense>
-    </>
-  )
-}
+import { ClientsHeader, NewClientButton, SCHEDULE_NOTE, clientCountNote } from "./clients-header";
+import { ClientsTable } from "./clients-table";
 
-async function ClientList() {
+export default async function ClientsPage() {
   const clients = await apiFetch<Client[]>("/clients");
 
+  if (clients.length === 0) {
+    return (
+      <div className="flex flex-1 flex-col gap-6">
+        <ClientsHeader subtitle={SCHEDULE_NOTE} showAction={false} />
+        <div className="flex flex-1 items-center justify-center">
+          <EmptyState
+            title="Nenhum cliente cadastrado"
+            description="Cadastre o primeiro cliente para que ele receba o relatório mensal por email."
+            action={<NewClientButton />}
+          />
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <ul>
-      {clients.map((client) => (
-        <li key={client.id}>
-          {client.name} · {client.active ? "Ativo" : "Inativo"}
-        </li>
-      ))}
-    </ul>
+    <div className="flex flex-col gap-6">
+      <ClientsHeader subtitle={clientCountNote(clients.length)} />
+      <ClientsTable clients={clients} />
+    </div>
   );
 }
