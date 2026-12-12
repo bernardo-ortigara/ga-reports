@@ -1,8 +1,12 @@
 import os
+import time
 
 os.environ.setdefault("DATABASE_URL", "sqlite://")
 os.environ.setdefault("WEB_ORIGIN", "http://localhost:3000")
+os.environ.setdefault("API_JWT_SECRET", "test-secret-with-at-least-32-characters")
+os.environ.setdefault("ALLOWED_EMAILS", "equipe@agencia.com")
 
+import jwt
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
@@ -35,7 +39,15 @@ def session():
 
 
 @pytest.fixture
-def api(session):
+def make_token():
+    def make(email="equipe@agencia.com", expires_in=300, secret=None):
+        payload = {"email": email, "exp": int(time.time()) + expires_in}
+        return jwt.encode(payload, secret or os.environ["API_JWT_SECRET"], algorithm="HS256")
+    return make
+
+
+@pytest.fixture
+def api(session, make_token):
     app.dependency_overrides[get_session] = lambda: session
-    yield TestClient(app)
+    yield TestClient(app, headers={"Authorization": f"Bearer {make_token()}"})
     app.dependency_overrides.clear()
