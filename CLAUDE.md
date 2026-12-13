@@ -71,6 +71,19 @@ tokens from the Figma "Design system" page in `web/app/globals.css`):
 - `web/lib/`: server-side helpers
 - `web/` only reaches the API through `web/lib/api.ts`, server-side (added in #37)
 
+### Authentication
+
+- Google login with Better Auth, no database: the session lives in an encrypted
+  httpOnly cookie (`web/lib/auth.ts` server, `web/lib/auth-client.ts` browser,
+  routes in `web/app/api/auth/[...all]`).
+- `ALLOWED_EMAILS` is checked twice: `user.validateUserInfo` at sign-in (web) and
+  `require_user` in `api/deps.py` (API). Both `.env` files need the same list.
+- `web/proxy.ts` validates the session on every page except `/login` and `/api/auth`.
+- Pages get data only through `apiFetch` (`web/lib/api.ts`, server-only), which signs
+  a 5-minute HS256 JWT with `API_JWT_SECRET`; the API checks it in `require_user`.
+  Every API endpoint except `/health` is behind `require_user`.
+- Never call the API from the browser and never use `NEXT_PUBLIC_*` for secrets.
+
 ## Conventions
 
 - Code, commits, branches and PRs in English. UI text in Brazilian Portuguese.
