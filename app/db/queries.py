@@ -131,3 +131,51 @@ def get_last_runs(session: Session, client_ids: list[int]) -> dict[int, ReportRu
         and_(ReportRun.client_id == latest.c.client_id, ReportRun.period == latest.c.period),
     )
     return {run.client_id: run for run in session.scalars(statement)}
+
+
+def _run_filters(client_id: int | None, period: str | None, status: RunStatus | None) -> list:
+    filters = []
+    if client_id is not None:
+        filters.append(ReportRun.client_id == client_id)
+    if period is not None:
+        filters.append(ReportRun.period == period)
+    if status is not None:
+        filters.append(ReportRun.status == status)
+    return filters
+
+
+def list_runs(
+    session: Session,
+    client_id: int | None = None,
+    period: str | None = None,
+    status: RunStatus | None = None,
+    page: int = 1,
+    per_page: int = 8,
+) -> tuple[list[tuple[ReportRun, str]], int]:
+    """One page of report runs with their client's name, and the total for the filters.
+
+    Newest first: period, then attempted_at (id breaks ties, so pages never
+    overlap). Two queries, whatever the page size.
+    """
+    filters = _run_filters(client_id, period, status)
+    statement = (
+        select(ReportRun, Client.name)
+        .join(Client, ReportRun.client_id == Client.id)
+        .where(*filters)
+        .order_by(ReportRun.period.desc(), ReportRun.attempted_at.desc(), ReportRun.id.desc())
+        .limit(per_page)
+        .offset((page - 1) * per_page)
+    )
+    rows = [(run, name) for run, name in session.execute(statement)]
+    total = session.scalar(select(func.count()).select_from(ReportRun).where(*filters)) or 0
+    return rows, total
+
+
+def list_run_periods(session: Session) -> list[str]:
+    """Periods that have at least one report run, newest first."""
+    statement = select(ReportRun.period).distinct().order_by(ReportRun.period.desc())
+    return list(session.scalars(statement))
+
+
+def get_run(session: Session, run_id: int) -> ReportRun | None:
+    return session.get(ReportRun, run_id)
