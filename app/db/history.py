@@ -16,3 +16,16 @@ class ReportHistory:
 
     def record_failed(self, client_id: int, period_key: str, error: str) -> None:
         save_report_run(self.session, client_id, period_key, RunStatus.FAILED, error=error)
+
+class ResendHistory(ReportHistory):
+    """History for a resend from the web: a failure never erases a sent month.
+
+    A month that was already sent keeps its row as it was (status, sent_at,
+    pdf_path). With no row, or a failed one, the failure is recorded as the
+    job does.
+    """
+
+    def record_failed(self, client_id: int, period_key: str, error: str) -> None:
+        if self.was_sent(client_id, period_key):
+            return
+        super().record_failed(client_id, period_key, error)
