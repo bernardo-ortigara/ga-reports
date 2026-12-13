@@ -1,5 +1,5 @@
 import re
-from datetime import datetime
+from datetime import date, datetime
 from typing import Annotated
 
 from email_validator import EmailNotValidError, validate_email
@@ -7,8 +7,10 @@ from pydantic import AfterValidator, BaseModel, ConfigDict
 from pydantic_core import PydanticCustomError
 
 from app.db.models import Client, ReportRun, RunStatus
+from app.reporting.periods import Period
 
 SLUG_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+PERIOD_PATTERN = re.compile(r"\d{4}-(0[1-9]|1[0-2])")
 
 
 # Validation messages are pt-BR: the web shows them under each field.
@@ -64,10 +66,20 @@ def _check_recipients(values: list[str]) -> list[str]:
     return emails
 
 
+def check_report_period(value: str) -> str:
+    """A month that has already ended, as YYYY-MM: the last month or earlier."""
+    if not PERIOD_PATTERN.fullmatch(value):
+        raise PydanticCustomError("period_format", "Use o formato AAAA-MM (ex.: 2026-11)")
+    if Period.parse(value).key > Period.previous_month(date.today()).key:
+        raise PydanticCustomError("period_not_ended", "Escolha um mês que já terminou")
+    return value
+
+
 Name = Annotated[str, AfterValidator(_check_name)]
 Slug = Annotated[str, AfterValidator(_check_slug)]
 PropertyId = Annotated[str, AfterValidator(_check_property_id)]
 Recipients = Annotated[list[str], AfterValidator(_check_recipients)]
+ReportPeriod = Annotated[str, AfterValidator(check_report_period)]
 
 
 class ClientIn(BaseModel):

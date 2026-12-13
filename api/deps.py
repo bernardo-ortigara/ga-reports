@@ -7,6 +7,8 @@ from fastapi import Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
+from app.analytics.base import AnalyticsProvider
+from app.analytics.factory import get_provider
 from app.config import get_env
 from app.db.database import SessionLocal
 from app.storage.base import ReportLinkSigner
@@ -47,3 +49,8 @@ def require_user(credentials: Annotated[HTTPAuthorizationCredentials | None, Dep
 def get_link_signer() -> ReportLinkSigner:
     """Built on first use, so the API starts (and tests run) without the bucket settings."""
     return GCSReportLinkSigner(get_env("REPORTS_BUCKET"), get_env("SIGNER_SERVICE_ACCOUNT"))
+
+
+def get_report_provider() -> AnalyticsProvider:
+    return get_provider()
+
