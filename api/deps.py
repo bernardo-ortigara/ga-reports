@@ -1,4 +1,5 @@
 from collections.abc import Iterator
+from functools import cache
 from typing import Annotated
 
 import jwt
@@ -8,6 +9,8 @@ from sqlalchemy.orm import Session
 
 from app.config import get_env
 from app.db.database import SessionLocal
+from app.storage.base import ReportLinkSigner
+from app.storage.gcs import GCSReportLinkSigner
 
 API_JWT_SECRET = get_env("API_JWT_SECRET")
 ALLOWED_EMAILS = {
@@ -38,4 +41,9 @@ def require_user(credentials: Annotated[HTTPAuthorizationCredentials | None, Dep
     if email not in ALLOWED_EMAILS:
         raise HTTPException(status_code=403, detail="Acesso negado")
     return email
-    
+
+
+@cache
+def get_link_signer() -> ReportLinkSigner:
+    """Built on first use, so the API starts (and tests run) without the bucket settings."""
+    return GCSReportLinkSigner(get_env("REPORTS_BUCKET"), get_env("SIGNER_SERVICE_ACCOUNT"))

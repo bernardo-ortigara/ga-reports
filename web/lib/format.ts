@@ -15,6 +15,36 @@ export function formatPeriod(period: string): string {
   return `${part("month")} ${part("year")}`;
 }
 
+const longMonthYear = new Intl.DateTimeFormat("pt-BR", {
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+/** "2026-09" → "setembro de 2026" */
+export function formatLongPeriod(period: string): string {
+  const [year, month] = period.split("-").map(Number);
+  return longMonthYear.format(new Date(Date.UTC(year, month - 1, 1)));
+}
+
+const dateTime = new Intl.DateTimeFormat("pt-BR", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+  timeZone: "America/Sao_Paulo",
+});
+
+/** "2026-11-05T11:00:00Z" → "05/11/2026 08:00" (Brasília time; Intl alone adds a comma). */
+export function formatDateTime(isoDate: string): string {
+  const parts = dateTime.formatToParts(new Date(isoDate));
+  const part = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((p) => p.type === type)?.value ?? "";
+  return `${part("day")}/${part("month")}/${part("year")} ${part("hour")}:${part("minute")}`;
+}
+
 const longDate = new Intl.DateTimeFormat("pt-BR", {
   dateStyle: "long",
   timeZone: "America/Sao_Paulo",

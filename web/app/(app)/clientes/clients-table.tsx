@@ -3,19 +3,14 @@
 import Link from "next/link";
 import { useState } from "react";
 
+import { RunStatusBadge } from "@/components/run-status-badge";
 import { Badge } from "@/components/ui/badge";
 import { TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { formatPeriod, matchesName } from "@/lib/format";
-import type { Client, LastRun, RunStatus } from "@/lib/types";
+import type { Client, LastRun } from "@/lib/types";
 
 import { ClientsTableFrame } from "./clients-table-frame";
 import { SearchInput } from "./search-input";
-
-const RUN_BADGES: Record<RunStatus, { label: string; variant: "success" | "failed" | "warning" }> = {
-  sent: { label: "Enviado", variant: "success" },
-  failed: { label: "Falhou", variant: "failed" },
-  pending: { label: "Pendente", variant: "warning" },
-};
 
 /**
  * Search and table. The data comes from the server page; only the
@@ -80,13 +75,10 @@ function LastRunCell({ run }: { run: LastRun | null }) {
   if (!run) {
     return <span className="text-muted-foreground">—</span>;
   }
-  const badge = RUN_BADGES[run.status];
   return (
     <span className="flex items-center gap-2">
       <span className="text-foreground">{formatPeriod(run.period)}</span>
-      <Badge variant={badge.variant} dot>
-        {badge.label}
-      </Badge>
+      <RunStatusBadge status={run.status} />
     </span>
   );
 }
