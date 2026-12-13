@@ -1,7 +1,4 @@
-from contextlib import contextmanager
 from datetime import datetime, timezone
-
-from sqlalchemy import event
 
 from app.db.models import Client, Recipient, ReportRun, RunStatus
 
@@ -9,21 +6,6 @@ from app.db.models import Client, Recipient, ReportRun, RunStatus
 def add_run(session, client_id, period, status):
     session.add(ReportRun(client_id=client_id, period=period, status=status))
     session.commit()
-
-
-@contextmanager
-def count_queries(session):
-    queries = []
-    engine = session.get_bind()
-
-    def record(conn, cursor, statement, parameters, context, executemany):
-        queries.append(statement)
-
-    event.listen(engine, "before_cursor_execute", record)
-    try:
-        yield queries
-    finally:
-        event.remove(engine, "before_cursor_execute", record)
 
 
 def client_by_id(body, client_id):
@@ -91,9 +73,9 @@ def test_last_run_sent_at_is_null_when_not_sent(api, session):
     assert last_run["attempted_at"] is not None
 
 
-def test_listing_clients_uses_a_fixed_number_of_queries(api, session):
+def test_listing_clients_uses_a_fixed_number_of_queries(api, session, count_queries):
     add_run(session, 1, "2026-11", RunStatus.SENT)
-    with count_queries(session) as few:
+    with count_queries() as few:
         api.get("/clients")
 
     for n in range(3, 9):
@@ -105,7 +87,7 @@ def test_listing_clients_uses_a_fixed_number_of_queries(api, session):
     session.commit()
     session.expire_all()
 
-    with count_queries(session) as many:
+    with count_queries() as many:
         response = api.get("/clients")
 
     assert len(response.json()) == 8
