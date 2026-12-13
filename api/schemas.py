@@ -1,8 +1,93 @@
+import re
 from datetime import datetime
+from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict
+from email_validator import EmailNotValidError, validate_email
+from pydantic import AfterValidator, BaseModel, ConfigDict
+from pydantic_core import PydanticCustomError
 
 from app.db.models import Client, ReportRun, RunStatus
+
+SLUG_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+
+
+# Validation messages are pt-BR: the web shows them under each field.
+
+def _check_name(value: str) -> str:
+    value = value.strip()
+    if not value:
+        raise PydanticCustomError("name_required", "Informe o nome")
+    if len(value) > 200:
+        raise PydanticCustomError("name_too_long", "Use no máximo 200 caracteres")
+    return value
+
+
+def _check_slug(value: str) -> str:
+    value = value.strip()
+    if not value:
+        raise PydanticCustomError("slug_required", "Informe o slug")
+    if len(value) > 100:
+        raise PydanticCustomError("slug_too_long", "Use no máximo 100 caracteres")
+    if not SLUG_PATTERN.fullmatch(value):
+        raise PydanticCustomError(
+            "slug_format", "Use letras minúsculas, números e hífens (ex.: padaria-pao-quente)"
+        )
+    return value
+
+
+def _check_property_id(value: str) -> str:
+    value = value.strip()
+    if not value:
+        raise PydanticCustomError("property_id_required", "Informe o ID da propriedade")
+    if not value.isascii() or not value.isdigit():
+        raise PydanticCustomError("property_id_format", "Use só números")
+    if len(value) > 32:
+        raise PydanticCustomError("property_id_too_long", "Use no máximo 32 dígitos")
+    return value
+
+
+def _check_recipients(values: list[str]) -> list[str]:
+    """Validate each email and merge duplicates, ignoring case (the first spelling wins)."""
+    emails: list[str] = []
+    seen: set[str] = set()
+    for value in values:
+        email = value.strip()
+        try:
+            validate_email(email, check_deliverability=False)
+        except EmailNotValidError:
+            raise PydanticCustomError("email", "Email inválido: {email}", {"email": email})
+        if email.lower() not in seen:
+            seen.add(email.lower())
+            emails.append(email)
+    if not emails:
+        raise PydanticCustomError("recipients_required", "Adicione pelo menos um email")
+    return emails
+
+
+Name = Annotated[str, AfterValidator(_check_name)]
+Slug = Annotated[str, AfterValidator(_check_slug)]
+PropertyId = Annotated[str, AfterValidator(_check_property_id)]
+Recipients = Annotated[list[str], AfterValidator(_check_recipients)]
+
+
+class ClientIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    name: Name
+    slug: Slug
+    ga_property_id: PropertyId
+    recipients: Recipients
+
+
+class ClientUpdate(BaseModel):
+    """Every field is optional; the slug cannot be changed."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    name: Name | None = None
+    ga_property_id: PropertyId | None = None
+    active: bool | None = None
+    recipients: Recipients | None = None
 
 
 class RecipientOut(BaseModel):
