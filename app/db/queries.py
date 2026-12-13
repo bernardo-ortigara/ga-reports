@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from sqlalchemy import and_, func, select
 from sqlalchemy.orm import Session, selectinload
 
-from app.db.models import Client, ReportRun, RunStatus
+from app.db.models import Client, Recipient, ReportRun, RunStatus
 
 
 def list_active_clients(session: Session, slug: str | None = None) -> list[Client]:
@@ -61,6 +61,56 @@ def get_client(session: Session, client_id: int) -> Client | None:
         .where(Client.id == client_id)
     )
     return session.scalar(statement)
+
+
+def get_client_by_slug(session: Session, slug: str) -> Client | None:
+    return session.scalar(select(Client).where(Client.slug == slug))
+
+
+def create_client(
+    session: Session, name: str, slug: str, ga_property_id: str, emails: list[str]
+) -> Client:
+    client = Client(
+        name=name,
+        slug=slug,
+        ga_property_id=ga_property_id,
+        recipients=[Recipient(email=email) for email in emails],
+    )
+    session.add(client)
+    session.commit()
+    return client
+
+
+def update_client(
+    session: Session,
+    client: Client,
+    name: str | None = None,
+    ga_property_id: str | None = None,
+    active: bool | None = None,
+    emails: list[str] | None = None,
+) -> Client:
+    """Change the given fields; the slug never changes.
+
+    `emails` replaces the recipient list. Rows whose email stays (ignoring
+    case) are kept, so removing and re-adding an email in one save does not
+    hit the unique (client_id, email) constraint.
+    """
+    if name is not None:
+        client.name = name
+    if ga_property_id is not None:
+        client.ga_property_id = ga_property_id
+    if active is not None:
+        client.active = active
+    if emails is not None:
+        current = {recipient.email.lower(): recipient for recipient in client.recipients}
+        recipients = []
+        for email in emails:
+            recipient = current.get(email.lower()) or Recipient()
+            recipient.email = email
+            recipients.append(recipient)
+        client.recipients = recipients
+    session.commit()
+    return client
 
 
 def get_last_runs(session: Session, client_ids: list[int]) -> dict[int, ReportRun]:

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
@@ -46,8 +47,16 @@ export function ClientsTable({ clients }: { clients: Client[] }) {
 
 function ClientRow({ client }: { client: Client }) {
   return (
-    <TableRow className="hover:bg-muted">
-      <TableCell className="h-[52px] truncate px-4 text-foreground">{client.name}</TableCell>
+    // The name's link covers the whole row (after:inset-0), so any cell opens the client.
+    <TableRow className="relative hover:bg-muted has-focus-visible:bg-muted">
+      <TableCell className="h-[52px] truncate px-4 text-foreground">
+        <Link
+          href={`/clientes/${client.id}`}
+          className="outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
+        >
+          {client.name}
+        </Link>
+      </TableCell>
       <TableCell className="px-4">
         {client.active ? (
           <Badge variant="outline" dot className="before:bg-success">

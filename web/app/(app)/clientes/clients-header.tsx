@@ -1,4 +1,5 @@
 import { Plus } from "lucide-react";
+import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 
@@ -10,12 +11,13 @@ export function clientCountNote(count: number): string {
   return `${count} ${noun} · o relatório é enviado todo dia 5`;
 }
 
-/** Creating clients comes in issue 5: the button does nothing yet. */
 export function NewClientButton() {
   return (
-    <Button type="button">
-      <Plus aria-hidden />
-      Novo cliente
+    <Button asChild>
+      <Link href="/clientes/novo">
+        <Plus aria-hidden />
+        Novo cliente
+      </Link>
     </Button>
   );
 }

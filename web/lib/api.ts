@@ -19,7 +19,46 @@ async function createApiToken(email: string): Promise<string> {
     .sign(new TextEncoder().encode(secret));
 }
 
-export async function apiFetch<T>(path: string): Promise<T> {
+/** One item of FastAPI's 422 body: `loc` is like ["body", "slug"]. */
+export type ValidationIssue = {
+  loc: (string | number)[];
+  msg: string;
+};
+
+/** A non-2xx answer from the API, with its status and the `detail` it sent. */
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    readonly detail: string | ValidationIssue[] | null,
+    path: string,
+  ) {
+    super(`API error ${status} on ${path}`);
+    this.name = "ApiError";
+  }
+}
+
+type ApiFetchOptions = {
+  method?: "GET" | "POST" | "PATCH";
+  /** Sent as JSON. */
+  body?: unknown;
+};
+
+async function readDetail(response: Response): Promise<ApiError["detail"]> {
+  try {
+    const data: unknown = await response.json();
+    if (data && typeof data === "object" && "detail" in data) {
+      return data.detail as ApiError["detail"];
+    }
+  } catch {
+    // Not JSON: keep only the status.
+  }
+  return null;
+}
+
+export async function apiFetch<T>(
+  path: string,
+  { method = "GET", body }: ApiFetchOptions = {},
+): Promise<T> {
   await connection();
   const baseUrl = process.env.API_URL;
   if (!baseUrl) {
@@ -32,12 +71,18 @@ export async function apiFetch<T>(path: string): Promise<T> {
   }
 
   const token = await createApiToken(session.user.email);
+  const requestHeaders: Record<string, string> = { Authorization: `Bearer ${token}` };
+  if (body !== undefined) {
+    requestHeaders["Content-Type"] = "application/json";
+  }
   const response = await fetch(`${baseUrl}${path}`, {
+    method,
     cache: "no-store",
-    headers: { Authorization: `Bearer ${token}` },
+    headers: requestHeaders,
+    body: body === undefined ? undefined : JSON.stringify(body),
   });
   if (!response.ok) {
-    throw new Error(`API error ${response.status} on ${path}`);
+    throw new ApiError(response.status, await readDetail(response), path);
   }
 
   return response.json() as Promise<T>;

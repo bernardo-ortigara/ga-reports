@@ -15,12 +15,31 @@ export function formatPeriod(period: string): string {
   return `${part("month")} ${part("year")}`;
 }
 
+const longDate = new Intl.DateTimeFormat("pt-BR", {
+  dateStyle: "long",
+  timeZone: "America/Sao_Paulo",
+});
+
+/** "2026-11-05T12:00:00Z" → "5 de novembro de 2026" (Brasília time). */
+export function formatLongDate(isoDate: string): string {
+  return longDate.format(new Date(isoDate));
+}
+
 function normalizeName(text: string): string {
   return text
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")
     .toLocaleLowerCase("pt-BR")
     .trim();
+}
+
+/** "Padaria Pão Quente!" → "padaria-pao-quente" (the API accepts up to 100 characters). */
+export function slugify(text: string): string {
+  return normalizeName(text)
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 100)
+    .replace(/-+$/, "");
 }
 
 /** Whether `name` contains `query`, ignoring case and accents. */

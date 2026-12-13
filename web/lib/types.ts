@@ -10,6 +10,10 @@ export type LastRun = {
   /** YYYY-MM */
   period: string;
   status: RunStatus;
+  /** ISO 8601 */
+  attempted_at: string;
+  /** ISO 8601; null unless the report was sent. */
+  sent_at: string | null;
 };
 
 export type Client = {

@@ -10,6 +10,8 @@ click==8.5.1
 cryptography==50.0.2
 css-inline==0.25.0
 cssselect2==0.10.1
+dnspython==2.9.2
+email-validator==2.4.0
 fastapi==0.167.0
 fonttools==4.69.1
 google-analytics-data==0.22.0
