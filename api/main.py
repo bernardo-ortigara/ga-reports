@@ -1,19 +1,25 @@
+from datetime import timedelta
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, FastAPI, HTTPException
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from api.deps import get_session, require_user
-from api.schemas import ClientIn, ClientOut, ClientUpdate
+from api.deps import get_link_signer, get_session, require_user
+from api.schemas import ClientIn, ClientOut, ClientUpdate, PdfLink, RunOut, RunPage
 from app.db.queries import (
     create_client,
     get_client,
     get_client_by_slug,
     get_last_runs,
+    get_run,
     list_clients,
+    list_run_periods,
+    list_runs,
     update_client,
 )
+from app.db.models import RunStatus
+from app.storage.base import ReportLinkSigner
 
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -32,6 +38,11 @@ app.add_middleware(
 SessionDep = Annotated[Session, Depends(get_session)]
 CLIENT_NOT_FOUND = "Cliente não encontrado"
 SLUG_TAKEN = "Já existe um cliente com este slug"
+RUN_NOT_FOUND = "Envio não encontrado"
+PDF_NOT_FOUND = "PDF não disponível"
+RUNS_PER_PAGE = 8
+PDF_LINK_LIFETIME = timedelta(minutes=5)
+SignerDep = Annotated[ReportLinkSigner, Depends(get_link_signer)]
 router = APIRouter(dependencies=[Depends(require_user)])
 
 @app.get("/health")
@@ -81,6 +92,30 @@ def edit_client(client_id: int, data: ClientUpdate, session: SessionDep):
     )
     last_runs = get_last_runs(session, [client.id])
     return ClientOut.from_client(client, last_runs.get(client.id))
+
+@router.get("/runs", response_model=RunPage)
+def read_runs(
+    session: SessionDep,
+    client_id: int | None = None,
+    period: Annotated[str | None, Query(pattern=r"^\d{4}-(0[1-9]|1[0-2])$")] = None,
+    status: RunStatus | None = None,
+    page: Annotated[int, Query(ge=1)] = 1,
+):
+    rows, total = list_runs(session, client_id, period, status, page, RUNS_PER_PAGE)
+    return RunPage(items=[RunOut.from_run(run, name) for run, name in rows], total=total)
+
+@router.get("/runs/periods", response_model=list[str])
+def read_run_periods(session: SessionDep):
+    return list_run_periods(session)
+
+@router.get("/runs/{run_id}/pdf", response_model=PdfLink)
+def read_run_pdf(run_id: int, session: SessionDep, signer: SignerDep):
+    run = get_run(session, run_id)
+    if not run:
+        raise HTTPException(status_code=404, detail=RUN_NOT_FOUND)
+    if not run.pdf_path:
+        raise HTTPException(status_code=404, detail=PDF_NOT_FOUND)
+    return PdfLink(url=signer.signed_url(run.pdf_path, PDF_LINK_LIFETIME))
 
 app.include_router(router)
 

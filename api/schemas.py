@@ -122,3 +122,41 @@ class ClientOut(BaseModel):
         out = cls.model_validate(client)
         out.last_run = LastRunOut.model_validate(last_run) if last_run else None
         return out
+
+
+class RunOut(BaseModel):
+    """One report run. Never carries the PDF's path or bucket: only `has_pdf`."""
+
+    id: int
+    period: str
+    status: RunStatus
+    client_id: int
+    client_name: str
+    attempted_at: datetime
+    sent_at: datetime | None
+    error: str | None
+    has_pdf: bool
+
+    @classmethod
+    def from_run(cls, run: ReportRun, client_name: str) -> "RunOut":
+        return cls(
+            id=run.id,
+            period=run.period,
+            status=run.status,
+            client_id=run.client_id,
+            client_name=client_name,
+            attempted_at=run.attempted_at,
+            sent_at=run.sent_at,
+            error=run.error,
+            has_pdf=run.pdf_path is not None,
+        )
+
+
+class RunPage(BaseModel):
+    items: list[RunOut]
+    total: int
+
+
+class PdfLink(BaseModel):
+    url: str
+
