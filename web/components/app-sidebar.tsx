@@ -14,7 +14,7 @@ const items = [
 /** Floating Liquid Glass sidebar (Figma: Sidebar, frame "Clientes"). */
 export function AppSidebar() {
   return (
-    <aside className="flex h-full flex-col rounded-[20px] border border-glass-border bg-glass px-4 pt-5 pb-4 shadow-glass-panel backdrop-blur-xl">
+    <aside className="flex h-full flex-col rounded-[20px] border border-glass-border bg-glass px-4 pt-5 pb-4 shadow-glass-panel backdrop-blur-xl backdrop-saturate-180">
       <Logo className="pt-1 pb-6 pl-2.5" />
       <nav aria-label="Navegação principal">
         <ul className="flex flex-col gap-0.5">

@@ -85,7 +85,7 @@ export function PreviewWorkspace({ client, clients, period, periods, children }:
         {/* Below the toolbar: with the email's 16px margin, the report starts 92px down. */}
         <div className="min-h-0 flex-1 pt-[76px]">{children}</div>
 
-        <div className="absolute top-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-glass-border bg-popover p-1.5 shadow-glass-control backdrop-blur-xl">
+        <div className="absolute top-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-glass-border bg-popover p-1.5 shadow-glass-control backdrop-blur-md backdrop-saturate-180">
           <ToolbarSelect
             label="Cliente"
             width="w-[230px]"
@@ -179,7 +179,7 @@ function ResendToast({ description, onClose }: { description: string; onClose: (
   return (
     <div
       role="status"
-      className="flex w-[380px] items-start gap-3 rounded-[18px] border border-glass-border bg-popover py-3.5 pr-3 pl-4 shadow-glass-control backdrop-blur-xl"
+      className="flex w-[380px] items-start gap-3 rounded-[18px] border border-glass-border bg-popover py-3.5 pr-3 pl-4 shadow-glass-control backdrop-blur-md backdrop-saturate-180"
     >
       <CircleCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-success" />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -244,7 +244,7 @@ function AttachmentLabel({ name, note, id }: AttachmentLabelProps) {
   return (
     <p
       id={id}
-      className="absolute bottom-4 left-4 flex max-w-[calc(100%-2rem)] items-center gap-2 rounded-full border border-glass-border bg-popover py-2 pr-3.5 pl-3 text-caption shadow-glass-control backdrop-blur-xl"
+      className="absolute bottom-4 left-4 flex max-w-[calc(100%-2rem)] items-center gap-2 rounded-full border border-glass-border bg-popover py-2 pr-3.5 pl-3 text-caption shadow-glass-control backdrop-blur-md backdrop-saturate-180"
     >
       <FileText aria-hidden className="size-4 shrink-0 text-foreground" />
       <span className="truncate font-medium text-foreground">{name}</span>
