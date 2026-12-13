@@ -1,19 +1,59 @@
-"use client";
+import { CircleAlert } from "lucide-react";
+import { Suspense } from "react";
 
-import { authClient } from "@/lib/auth-client";
+import { Logo } from "@/components/logo";
+import { Alert, AlertTitle } from "@/components/ui/alert";
 
-export default function LoginPage() {
+import { GoogleSignInButton } from "./google-sign-in-button";
+
+/** Code returned by `validateUserInfo` in lib/auth.ts. */
+const EMAIL_NOT_ALLOWED = "email_not_allowed";
+
+type LoginPageProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+/** Figma: Login and Login / Não autorizado. */
+export default function LoginPage({ searchParams }: LoginPageProps) {
   return (
-    <button
-      onClick={() =>
-        authClient.signIn.social({
-          provider: "google",
-          callbackURL: "/clientes",
-          errorCallbackURL: "/login",
-        })
-      }
-    >
-      Entrar com Google
-    </button>
+    <main className="flex min-h-screen items-center justify-center p-6">
+      <div className="flex w-[340px] flex-col items-center gap-10">
+        <div className="flex flex-col items-center gap-2.5">
+          <Logo size="lg" as="h1" />
+          <p className="text-title-section text-muted-foreground">
+            Relatórios mensais do Google Analytics
+          </p>
+        </div>
+        <div className="flex w-full flex-col gap-3.5">
+          <Suspense fallback={<GoogleSignInButton label="Entrar com Google" />}>
+            <LoginActions searchParams={searchParams} />
+          </Suspense>
+          <p className="text-center text-caption text-muted-foreground">
+            Acesso restrito à equipe da agência.
+          </p>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+/** Any error other than EMAIL_NOT_ALLOWED shows the normal state. */
+async function LoginActions({ searchParams }: LoginPageProps) {
+  const { error } = await searchParams;
+
+  if (error !== EMAIL_NOT_ALLOWED) {
+    return <GoogleSignInButton label="Entrar com Google" />;
+  }
+
+  return (
+    <>
+      <Alert variant="destructive" className="flex items-center gap-3 px-4 py-3.5">
+        <CircleAlert aria-hidden className="size-4 shrink-0" />
+        <AlertTitle className="text-body font-medium">
+          Este email não tem acesso. Fale com o administrador.
+        </AlertTitle>
+      </Alert>
+      <GoogleSignInButton label="Entrar com outra conta" />
+    </>
   );
 }
