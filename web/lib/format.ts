@@ -27,3 +27,14 @@ function normalizeName(text: string): string {
 export function matchesName(name: string, query: string): boolean {
   return normalizeName(name).includes(normalizeName(query));
 }
+
+/** "Marina Souza" → "MS". With no name, the first letter of the email. */
+export function initials(name: string | null | undefined, email: string): string {
+  const words = (name ?? "").trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) {
+    return email.charAt(0).toLocaleUpperCase("pt-BR");
+  }
+  const first = words[0].charAt(0);
+  const last = words.length > 1 ? words[words.length - 1].charAt(0) : "";
+  return `${first}${last}`.toLocaleUpperCase("pt-BR");
+}

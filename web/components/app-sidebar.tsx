@@ -1,7 +1,9 @@
 import { Eye, History, Users } from "lucide-react";
+import { Suspense } from "react";
 
 import { Logo } from "@/components/logo";
 import { NavLink } from "@/components/nav-link";
+import { UserMenu, UserMenuSkeleton } from "@/components/user-menu";
 
 const items = [
   { href: "/clientes", label: "Clientes", icon: Users },
@@ -29,6 +31,11 @@ export function AppSidebar() {
           ))}
         </ul>
       </nav>
+      <div className="mt-auto border-t border-glass-border pt-4">
+        <Suspense fallback={<UserMenuSkeleton />}>
+          <UserMenu />
+        </Suspense>
+      </div>
     </aside>
   );
 }
