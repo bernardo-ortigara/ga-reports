@@ -9,6 +9,7 @@ import { updateClientAction } from "../actions";
 import { ClientForm } from "../client-form";
 import { ClientPageHeader } from "../client-page-header";
 import { clientSubtitle } from "../client-subtitle";
+import { ClientActiveSection } from "./client-active-section";
 
 async function getClient(id: string): Promise<Client> {
   if (!/^[1-9]\d*$/.test(id)) {
@@ -43,6 +44,7 @@ export default async function ClientPage({ params }: PageProps<"/clientes/[id]">
         }
       />
       <ClientForm client={client} action={updateClientAction.bind(null, client.id)} />
+      <ClientActiveSection clientId={client.id} name={client.name} active={client.active} />
     </div>
   );
 }
