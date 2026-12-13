@@ -2,7 +2,7 @@
 
 import { CircleAlert, Mail, Plus, X } from "lucide-react";
 import Link from "next/link";
-import { useActionState, useId, useState } from "react";
+import { startTransition, useActionState, useId, useState } from "react";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { slugify } from "@/lib/format";
 import type { Client } from "@/lib/types";
 
-import type { ClientFormState } from "./actions";
+import type { ClientField, ClientFormState } from "./actions";
 
 /** Same rule as the API: something@domain.tld, no spaces. */
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -43,35 +43,78 @@ export function ClientForm({ client, action }: ClientFormProps) {
   const [recipients, setRecipients] = useState(client?.recipients.map((r) => r.email) ?? []);
   const [newEmail, setNewEmail] = useState("");
   const [newEmailError, setNewEmailError] = useState<string | null>(null);
+  // Fields changed since the API answered: their messages are hidden. Kept
+  // with the answer it applies to, so the next answer shows all its errors.
+  const [cleared, setCleared] = useState({ state, fields: [] as ClientField[] });
+
+  function clearError(...fields: ClientField[]) {
+    setCleared((current) => ({
+      state,
+      fields: current.state === state ? [...current.fields, ...fields] : fields,
+    }));
+  }
+
+  function errorFor(field: ClientField): string | undefined {
+    const hidden = cleared.state === state && cleared.fields.includes(field);
+    return hidden ? undefined : state.fieldErrors[field];
+  }
 
   function changeName(value: string) {
     setName(value);
+    clearError("name");
     if (isNew && !slugEdited) {
       setSlug(slugify(value));
+      clearError("slug");
     }
   }
 
-  function addRecipient() {
+  function changeRecipients(next: string[]) {
+    setRecipients(next);
+    clearError("recipients");
+  }
+
+  /** Adds the typed email. Returns the new list, or null when the email is invalid. */
+  function addRecipient(): string[] | null {
     const email = newEmail.trim();
     if (!EMAIL_PATTERN.test(email)) {
       setNewEmailError("Email inválido");
-      return;
+      return null;
     }
-    if (!recipients.some((r) => r.toLowerCase() === email.toLowerCase())) {
-      setRecipients([...recipients, email]);
-    }
+    const next = recipients.some((r) => r.toLowerCase() === email.toLowerCase())
+      ? recipients
+      : [...recipients, email];
+    changeRecipients(next);
     setNewEmail("");
     setNewEmailError(null);
+    return next;
   }
 
-  const errors = state.fieldErrors;
-  const recipientsError = newEmailError ?? errors.recipients;
+  /**
+   * An email still typed in the recipient field is added before saving;
+   * an invalid one stops the save. Otherwise the form action runs as usual.
+   */
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    if (newEmail.trim() === "") {
+      return;
+    }
+    event.preventDefault();
+    const next = addRecipient();
+    if (!next) {
+      return;
+    }
+    const formData = new FormData(event.currentTarget);
+    formData.delete("recipients");
+    next.forEach((email) => formData.append("recipients", email));
+    startTransition(() => formAction(formData));
+  }
+
+  const recipientsError = newEmailError ?? errorFor("recipients");
 
   return (
-    <form action={formAction} className="flex flex-col gap-6">
+    <form action={formAction} onSubmit={handleSubmit} className="flex flex-col gap-6">
       <div className="flex items-start gap-6">
         <Card title="Dados do cliente" description="Nome, identificador e propriedade do Google Analytics.">
-          <Field label="Nome" error={errors.name}>
+          <Field label="Nome" error={errorFor("name")}>
             {(props) => (
               <Input
                 {...props}
@@ -85,7 +128,7 @@ export function ClientForm({ client, action }: ClientFormProps) {
               />
             )}
           </Field>
-          <Field label="Slug" hint="Identificador usado nos arquivos" error={errors.slug}>
+          <Field label="Slug" hint="Identificador usado nos arquivos" error={errorFor("slug")}>
             {(props) => (
               <Input
                 {...props}
@@ -94,6 +137,7 @@ export function ClientForm({ client, action }: ClientFormProps) {
                 onChange={(event) => {
                   setSlug(event.target.value);
                   setSlugEdited(true);
+                  clearError("slug");
                 }}
                 readOnly={!isNew}
                 placeholder="Ex.: padaria-pao-quente"
@@ -107,14 +151,17 @@ export function ClientForm({ client, action }: ClientFormProps) {
           <Field
             label="ID da propriedade GA4"
             hint="Só números. Fica em Administrador › Detalhes da propriedade."
-            error={errors.ga_property_id}
+            error={errorFor("ga_property_id")}
           >
             {(props) => (
               <Input
                 {...props}
                 name="ga_property_id"
                 value={propertyId}
-                onChange={(event) => setPropertyId(event.target.value)}
+                onChange={(event) => {
+                  setPropertyId(event.target.value);
+                  clearError("ga_property_id");
+                }}
                 placeholder="Ex.: 412345678"
                 inputMode="numeric"
                 maxLength={32}
@@ -128,7 +175,7 @@ export function ClientForm({ client, action }: ClientFormProps) {
         <Card title="Destinatários" description="Quem recebe o relatório por email todo dia 5.">
           <RecipientList
             emails={recipients}
-            onRemove={(email) => setRecipients(recipients.filter((r) => r !== email))}
+            onRemove={(email) => changeRecipients(recipients.filter((r) => r !== email))}
           />
           {recipients.map((email) => (
             <input key={email} type="hidden" name="recipients" value={email} />
@@ -141,6 +188,7 @@ export function ClientForm({ client, action }: ClientFormProps) {
                 onChange={(event) => {
                   setNewEmail(event.target.value);
                   setNewEmailError(null);
+                  clearError("recipients");
                 }}
                 onKeyDown={(event) => {
                   if (event.key === "Enter") {
@@ -155,7 +203,7 @@ export function ClientForm({ client, action }: ClientFormProps) {
                 autoComplete="off"
                 className={cn("flex-1", INVALID_INPUT)}
               />
-              <Button type="button" variant="outline" onClick={addRecipient}>
+              <Button type="button" variant="outline" onClick={() => addRecipient()}>
                 <Plus aria-hidden />
                 Adicionar
               </Button>
