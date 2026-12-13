@@ -4,7 +4,7 @@ from app.analytics.fake import FakeAnalyticsProvider
 from app.db.models import Client, Recipient
 from app.reporting.periods import Period
 from app.runner import ReportRunner
-from app.storage.base import report_pdf_path
+from tests.fakes import FakeStorage, SpyMailer
 
 NOVEMBER = Period(2026, 11)
 FAKE_PDF = b"%PDF-fake"
@@ -15,27 +15,6 @@ def fake_render_pdf(monkeypatch):
     # The real WeasyPrint rendering is covered in test_pdf.py.
     monkeypatch.setattr("app.runner.render_pdf", lambda html: FAKE_PDF)
 
-
-class SpyMailer:
-    def __init__(self):
-        self.sent = []
-
-    def send(self, to, subject, html, attachment=None):
-        self.sent.append({"to": to, "subject": subject, "attachment": attachment})
-        return f"email-{len(self.sent)}"
-
-
-class FakeStorage:
-    def __init__(self, fail: bool = False):
-        self.fail = fail
-        self.saved = []
-
-    def save(self, client, period, pdf):
-        if self.fail:
-            raise RuntimeError("upload failed")
-        path = report_pdf_path(client, period)
-        self.saved.append((path, pdf))
-        return path
 
 class FakeHistory:
     def __init__(self, already_sent: set[int] | None = None):
