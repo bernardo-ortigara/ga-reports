@@ -14,9 +14,11 @@ from sqlalchemy import create_engine, event
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
-from api.deps import get_session
+from api.deps import get_report_provider, get_session
 from api.main import app
+from app.analytics.fake import FakeAnalyticsProvider
 from app.db.models import Base, Client, Recipient
+from tests.fakes import FakeStorage, SpyMailer
 
 
 @pytest.fixture
@@ -74,3 +76,31 @@ def count_queries(session):
 
     return record_queries
 
+
+
+class Sending:
+    """The fakes behind the API's sending pieces, for tests to inspect or break."""
+
+    def __init__(self):
+        self.mailer = SpyMailer()
+        self.storage = FakeStorage()
+        self.pdfs = []
+
+
+@pytest.fixture
+def sending(monkeypatch, api):
+    """Replaces Google and Resend with fakes. The real wiring (app.wiring and
+    api.deps) still runs, so the API's history and checks are the real ones."""
+    fakes = Sending()
+
+    def fake_render_pdf(html):
+        fakes.pdfs.append(html)
+        return b"%PDF-fake"
+
+    monkeypatch.setattr("app.wiring.build_mailer", lambda: fakes.mailer)
+    monkeypatch.setattr("app.wiring.GCSReportStorage", lambda bucket: fakes.storage)
+    monkeypatch.setattr("app.wiring.get_provider", FakeAnalyticsProvider)
+    monkeypatch.setattr("app.runner.render_pdf", fake_render_pdf)
+    monkeypatch.setenv("REPORTS_BUCKET", "relatorios-teste")
+    app.dependency_overrides[get_report_provider] = FakeAnalyticsProvider
+    return fakes

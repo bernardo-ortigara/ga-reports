@@ -2,16 +2,28 @@ from datetime import timedelta
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query
+from fastapi.responses import HTMLResponse
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from api.deps import get_link_signer, get_session, require_user
-from api.schemas import ClientIn, ClientOut, ClientUpdate, PdfLink, RunOut, RunPage
+from api.deps import get_link_signer, get_report_provider, get_report_runner, get_session, require_user
+from api.schemas import (
+    ClientIn,
+    ClientOut,
+    ClientUpdate,
+    PdfLink,
+    ReportPeriod,
+    ResendIn,
+    RunOut,
+    RunPage,
+)
+from app.analytics.base import AnalyticsProvider
 from app.db.queries import (
     create_client,
     get_client,
     get_client_by_slug,
     get_last_runs,
+    get_report_run,
     get_run,
     list_clients,
     list_run_periods,
@@ -19,6 +31,9 @@ from app.db.queries import (
     update_client,
 )
 from app.db.models import RunStatus
+from app.reporting.periods import Period
+from app.reporting.report import build_context, render_report
+from app.runner import ReportRunner
 from app.storage.base import ReportLinkSigner
 
 from fastapi.middleware.cors import CORSMiddleware
@@ -43,6 +58,10 @@ PDF_NOT_FOUND = "PDF não disponível"
 RUNS_PER_PAGE = 8
 PDF_LINK_LIFETIME = timedelta(minutes=5)
 SignerDep = Annotated[ReportLinkSigner, Depends(get_link_signer)]
+ProviderDep = Annotated[AnalyticsProvider, Depends(get_report_provider)]
+RunnerDep = Annotated[ReportRunner, Depends(get_report_runner)]
+CLIENT_INACTIVE = "Cliente inativo"
+CLIENT_WITHOUT_RECIPIENTS = "Cliente sem destinatários"
 router = APIRouter(dependencies=[Depends(require_user)])
 
 @app.get("/health")
@@ -92,6 +111,40 @@ def edit_client(client_id: int, data: ClientUpdate, session: SessionDep):
     )
     last_runs = get_last_runs(session, [client.id])
     return ClientOut.from_client(client, last_runs.get(client.id))
+
+@router.get("/clients/{client_id}/preview", response_class=HTMLResponse)
+def preview_report(
+    client_id: int,
+    period: Annotated[ReportPeriod, Query()],
+    session: SessionDep,
+    provider: ProviderDep,
+):
+    """The report email as the client receives it. Only reads: no PDF, upload, email or history."""
+    client = get_client(session, client_id)
+    if not client:
+        raise HTTPException(status_code=404, detail=CLIENT_NOT_FOUND)
+    try:
+        data = provider.fetch_report(client.ga_property_id, Period.parse(period))
+    except Exception as error:
+        raise HTTPException(status_code=502, detail=f"{type(error).__name__}: {error}")
+    return HTMLResponse(render_report(build_context(client.name, data)))
+
+@router.post("/clients/{client_id}/resend", response_model=RunOut)
+def resend_report(client_id: int, data: ResendIn, session: SessionDep, runner: RunnerDep):
+    """Sends the month's report to the client's recipients again, like `--force` for one client."""
+    client = get_client(session, client_id)
+    if not client:
+        raise HTTPException(status_code=404, detail=CLIENT_NOT_FOUND)
+    if not client.active:
+        raise HTTPException(status_code=409, detail=CLIENT_INACTIVE)
+    if not client.recipients:
+        raise HTTPException(status_code=409, detail=CLIENT_WITHOUT_RECIPIENTS)
+
+    period = Period.parse(data.period)
+    [result] = runner.run([client], period, force=True)
+    if not result.success:
+        raise HTTPException(status_code=502, detail=result.error)
+    return RunOut.from_run(get_report_run(session, client.id, period.key), client.name)
 
 @router.get("/runs", response_model=RunPage)
 def read_runs(

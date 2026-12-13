@@ -46,10 +46,14 @@ and the next run skips those clients.
 `ReportRunner` (`app/runner.py`) only calls the pieces in order.
 
 - `app/main.py`: entry point (argparse, picks the pieces)
+- `app/wiring.py`: builds the real sending pieces (`build_report_runner`), with the
+  `EMAIL_OVERRIDE` rule in `build_mailer`. Used by the job and the API; never build
+  a `Mailer` anywhere else
 - `app/analytics/`: the `AnalyticsProvider` contract (`base.py`) and its
   implementations; `get_provider()` picks one from `ANALYTICS_BACKEND`
 - `app/reporting/`: periods, pt-BR formatting, email rendering (Jinja2 + css-inline)
-- `app/db/`: SQLAlchemy models, queries and `ReportHistory`
+- `app/db/`: SQLAlchemy models, queries, `ReportHistory` and `ResendHistory`
+  (a failed resend from the web never erases a month already sent)
 - `migrations/`: Alembic
 - `tests/`: pytest with fakes (`SpyMailer`, `FakeHistory`)
 
@@ -79,7 +83,7 @@ tokens from the Figma "Design system" page in `web/app/globals.css`):
 - `ALLOWED_EMAILS` is checked twice: `user.validateUserInfo` at sign-in (web) and
   `require_user` in `api/deps.py` (API). Both `.env` files need the same list.
 - `web/proxy.ts` validates the session on every page except `/login` and `/api/auth`.
-- Pages get data only through `apiFetch` (`web/lib/api.ts`, server-only), which signs
+- Pages get data only through `apiFetch` / `apiFetchText` (`web/lib/api.ts`, server-only), which signs
   a 5-minute HS256 JWT with `API_JWT_SECRET`; the API checks it in `require_user`.
   Every API endpoint except `/health` is behind `require_user`.
 - Never call the API from the browser and never use `NEXT_PUBLIC_*` for secrets.

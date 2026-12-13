@@ -55,10 +55,11 @@ async function readDetail(response: Response): Promise<ApiError["detail"]> {
   return null;
 }
 
-export async function apiFetch<T>(
+/** Sends the request with a fresh signed token; throws ApiError on a non-2xx answer. */
+async function apiRequest(
   path: string,
-  { method = "GET", body }: ApiFetchOptions = {},
-): Promise<T> {
+  { method = "GET", body }: ApiFetchOptions,
+): Promise<Response> {
   await connection();
   const baseUrl = process.env.API_URL;
   if (!baseUrl) {
@@ -84,6 +85,17 @@ export async function apiFetch<T>(
   if (!response.ok) {
     throw new ApiError(response.status, await readDetail(response), path);
   }
+  return response;
+}
 
+/** Calls the API and returns its JSON answer. */
+export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): Promise<T> {
+  const response = await apiRequest(path, options);
   return response.json() as Promise<T>;
+}
+
+/** Calls the API and returns its answer as text (like the report HTML). */
+export async function apiFetchText(path: string, options: ApiFetchOptions = {}): Promise<string> {
+  const response = await apiRequest(path, options);
+  return response.text();
 }

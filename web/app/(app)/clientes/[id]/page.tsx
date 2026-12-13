@@ -1,4 +1,5 @@
 import { Eye } from "lucide-react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
@@ -36,10 +37,11 @@ export default async function ClientPage({ params }: PageProps<"/clientes/[id]">
         title={client.name}
         subtitle={clientSubtitle(client)}
         action={
-          // Preview comes in issue 7: the button does nothing yet.
-          <Button type="button" variant="outline" className="text-foreground">
-            <Eye aria-hidden />
-            Pré-visualizar relatório
+          <Button variant="outline" className="text-foreground" asChild>
+            <Link href={`/pre-visualizar?client=${client.id}`}>
+              <Eye aria-hidden />
+              Pré-visualizar relatório
+            </Link>
           </Button>
         }
       />
