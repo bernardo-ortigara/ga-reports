@@ -11,7 +11,7 @@ class Attachment:
 
 class Mailer:
     def __init__(self, api_key: str, sender: str, override: str | None = None):
-        resend_api_key = api_key
+        resend.api_key = api_key
         self.sender = sender
         self.override = override
 
