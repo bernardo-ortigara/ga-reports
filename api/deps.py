@@ -11,8 +11,11 @@ from app.analytics.base import AnalyticsProvider
 from app.analytics.factory import get_provider
 from app.config import get_env
 from app.db.database import SessionLocal
+from app.db.history import ResendHistory
+from app.runner import ReportRunner
 from app.storage.base import ReportLinkSigner
 from app.storage.gcs import GCSReportLinkSigner
+from app.wiring import build_report_runner
 
 API_JWT_SECRET = get_env("API_JWT_SECRET")
 ALLOWED_EMAILS = {
@@ -54,3 +57,10 @@ def get_link_signer() -> ReportLinkSigner:
 def get_report_provider() -> AnalyticsProvider:
     return get_provider()
 
+
+def get_report_runner(session: Annotated[Session, Depends(get_session)]) -> ReportRunner:
+    """The job's real sending pieces (EMAIL_OVERRIDE rule included).
+
+    ResendHistory: a failed resend never erases a month that was already sent.
+    """
+    return build_report_runner(session, history=ResendHistory)

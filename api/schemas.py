@@ -102,6 +102,12 @@ class ClientUpdate(BaseModel):
     recipients: Recipients | None = None
 
 
+class ResendIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    period: ReportPeriod
+
+
 class RecipientOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
