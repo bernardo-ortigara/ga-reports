@@ -2,17 +2,35 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 
 type NavLinkProps = {
   href: string;
   children: React.ReactNode;
 };
 
-/** Sidebar link, highlighted on its page and on the pages below it. */
-export function NavLink({ href, children }: NavLinkProps) {
-  const pathname = usePathname();
-  const active = pathname === href || pathname.startsWith(`${href}/`);
+/**
+ * Sidebar link, highlighted on its page and on the pages below it.
+ *
+ * On dynamic routes (/clientes/[id]) the pathname is only known at request
+ * time, so the prerendered shell shows the link without the highlight and
+ * the active state streams in (Cache Components needs the Suspense).
+ */
+export function NavLink(props: NavLinkProps) {
+  return (
+    <Suspense fallback={<NavLinkBase {...props} active={false} />}>
+      <ActiveNavLink {...props} />
+    </Suspense>
+  );
+}
 
+function ActiveNavLink(props: NavLinkProps) {
+  const pathname = usePathname();
+  const active = pathname === props.href || pathname.startsWith(`${props.href}/`);
+  return <NavLinkBase {...props} active={active} />;
+}
+
+function NavLinkBase({ href, children, active }: NavLinkProps & { active: boolean }) {
   return (
     <Link
       href={href}
