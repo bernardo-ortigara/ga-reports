@@ -50,10 +50,14 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Figma effects (page "Design system"). */
+/* Figma effects (page "Design system"). The inset lines approximate the
+   Liquid Glass light (angle -45deg): brighter top-left edge, fainter
+   bottom-right edge. Pair with the backdrop classes from each style:
+   Glass/Panel = backdrop-blur-xl backdrop-saturate-180 (24px),
+   Glass/Control = backdrop-blur-md backdrop-saturate-180 (12px). */
 @theme {
-  --shadow-glass-panel: 0 16px 40px #00000073;
-  --shadow-glass-control: 0 4px 12px #0000004d;
+  --shadow-glass-panel: inset 1px 1px 0 #ffffff1a, inset -1px -1px 0 #ffffff0a, 0 16px 40px #00000073;
+  --shadow-glass-control: inset 1px 1px 0 #ffffff1f, inset -1px -1px 0 #ffffff0d, 0 4px 12px #0000004d;
 }
 
 /* Figma text styles (page "Design system"). Figma letter spacing is in %. */

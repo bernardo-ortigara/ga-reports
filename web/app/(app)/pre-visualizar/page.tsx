@@ -66,7 +66,7 @@ function PreviewSkeleton() {
       className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-[#f1ece7]"
       aria-busy="true"
     >
-      <div className="absolute top-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-glass-border bg-popover p-1.5 shadow-glass-control">
+      <div className="absolute top-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-glass-border bg-popover p-1.5 shadow-glass-control backdrop-blur-md backdrop-saturate-180">
         <Skeleton className="h-9 w-[230px] rounded-full bg-input" />
         <Skeleton className="h-9 w-[190px] rounded-full bg-input" />
         <Skeleton className="h-9 w-[118px] rounded-full bg-input" />

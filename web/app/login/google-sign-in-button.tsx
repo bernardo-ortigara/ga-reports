@@ -14,7 +14,7 @@ export function GoogleSignInButton({ label }: GoogleSignInButtonProps) {
   return (
     <Button
       variant="secondary"
-      className="h-11 w-full border-glass-border shadow-glass-control backdrop-blur-sm"
+      className="h-11 w-full border-glass-border shadow-glass-control backdrop-blur-md backdrop-saturate-180"
       onClick={() =>
         authClient.signIn.social({
           provider: "google",

@@ -58,7 +58,7 @@ function AlertDialogContent({
         data-slot="alert-dialog-content"
         data-size={size}
         className={cn(
-          "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 flex w-[460px] max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-5 rounded-[26px] border border-glass-border bg-popover px-6 pt-6 pb-5 text-popover-foreground shadow-glass-panel backdrop-blur-xl duration-100 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 flex w-[460px] max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-5 rounded-[26px] border border-glass-border bg-popover px-6 pt-6 pb-5 text-popover-foreground shadow-glass-panel backdrop-blur-xl backdrop-saturate-180 duration-100 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
           className
         )}
         {...props}
@@ -177,7 +177,7 @@ function AlertDialogCancel({
       <AlertDialogPrimitive.Cancel
         data-slot="alert-dialog-cancel"
         className={cn(
-          variant === "secondary" && "border-glass-border text-foreground shadow-glass-control",
+          variant === "secondary" && "border-glass-border text-foreground shadow-glass-control backdrop-blur-md backdrop-saturate-180",
           className
         )}
         {...props}
