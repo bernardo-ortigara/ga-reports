@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from pydantic import BaseModel, ConfigDict
 
 from app.db.models import Client, ReportRun, RunStatus
@@ -15,6 +17,8 @@ class LastRunOut(BaseModel):
 
     period: str
     status: RunStatus
+    attempted_at: datetime
+    sent_at: datetime | None
 
 
 class ClientOut(BaseModel):

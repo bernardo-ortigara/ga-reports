@@ -1,4 +1,5 @@
 from contextlib import contextmanager
+from datetime import datetime, timezone
 
 from sqlalchemy import event
 
@@ -29,13 +30,17 @@ def client_by_id(body, client_id):
     return next(c for c in body if c["id"] == client_id)
 
 
+def period_and_status(last_run):
+    return {"period": last_run["period"], "status": last_run["status"]}
+
+
 def test_last_run_is_the_latest_period(api, session):
     add_run(session, 1, "2026-10", RunStatus.SENT)
     add_run(session, 1, "2026-11", RunStatus.SENT)
 
     body = api.get("/clients").json()
 
-    assert client_by_id(body, 1)["last_run"] == {"period": "2026-11", "status": "sent"}
+    assert period_and_status(client_by_id(body, 1)["last_run"]) == {"period": "2026-11", "status": "sent"}
 
 
 def test_last_run_keeps_a_failed_latest_run(api, session):
@@ -44,7 +49,7 @@ def test_last_run_keeps_a_failed_latest_run(api, session):
 
     body = api.get("/clients").json()
 
-    assert client_by_id(body, 1)["last_run"] == {"period": "2026-11", "status": "failed"}
+    assert period_and_status(client_by_id(body, 1)["last_run"]) == {"period": "2026-11", "status": "failed"}
 
 
 def test_last_run_is_null_without_runs(api, session):
@@ -59,8 +64,31 @@ def test_get_client_returns_last_run(api, session):
     add_run(session, 1, "2026-09", RunStatus.SENT)
     add_run(session, 1, "2026-11", RunStatus.PENDING)
 
-    assert api.get("/clients/1").json()["last_run"] == {"period": "2026-11", "status": "pending"}
+    last_run = api.get("/clients/1").json()["last_run"]
+    assert period_and_status(last_run) == {"period": "2026-11", "status": "pending"}
     assert api.get("/clients/2").json()["last_run"] is None
+
+
+def test_last_run_returns_attempted_at_and_sent_at(api, session):
+    sent = datetime(2026, 11, 5, 9, 0, tzinfo=timezone.utc)
+    session.add(ReportRun(
+        client_id=1, period="2026-10", status=RunStatus.SENT, attempted_at=sent, sent_at=sent,
+    ))
+    session.commit()
+
+    last_run = api.get("/clients/1").json()["last_run"]
+
+    assert last_run["attempted_at"].startswith("2026-11-05T09:00:00")
+    assert last_run["sent_at"].startswith("2026-11-05T09:00:00")
+
+
+def test_last_run_sent_at_is_null_when_not_sent(api, session):
+    add_run(session, 1, "2026-11", RunStatus.FAILED)
+
+    last_run = api.get("/clients/1").json()["last_run"]
+
+    assert last_run["sent_at"] is None
+    assert last_run["attempted_at"] is not None
 
 
 def test_listing_clients_uses_a_fixed_number_of_queries(api, session):
