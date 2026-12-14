@@ -178,3 +178,9 @@ class RunPage(BaseModel):
 class PdfLink(BaseModel):
     url: str
 
+
+
+class Settings(BaseModel):
+    """Install settings the help page shows."""
+
+    service_account_email: str

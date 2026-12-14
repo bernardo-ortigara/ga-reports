@@ -16,6 +16,7 @@ from api.schemas import (
     ResendIn,
     RunOut,
     RunPage,
+    Settings,
 )
 from app.analytics.base import AnalyticsProvider
 from app.db.queries import (
@@ -169,6 +170,11 @@ def read_run_pdf(run_id: int, session: SessionDep, signer: SignerDep):
     if not run.pdf_path:
         raise HTTPException(status_code=404, detail=PDF_NOT_FOUND)
     return PdfLink(url=signer.signed_url(run.pdf_path, PDF_LINK_LIFETIME))
+
+@router.get("/settings", response_model=Settings)
+def read_settings():
+    """Read on each call, so the API (and the tests) start without the variable."""
+    return Settings(service_account_email=get_env("SIGNER_SERVICE_ACCOUNT"))
 
 app.include_router(router)
 
