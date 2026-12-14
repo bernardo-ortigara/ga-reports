@@ -77,3 +77,6 @@ jobs:
 
       - name: Update Cloud Run job
         run: gcloud run jobs update ga-reports --region=us-east1 --image="$IMAGE:${{ github.sha }}"
+
+      - name: Update Cloud Run API service
+        run: gcloud run services update ga-reports-api --region=us-east1 --image="$IMAGE:${{ github.sha }}"
