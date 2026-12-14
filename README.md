@@ -6,24 +6,31 @@ Automation that emails each client of a web agency a monthly Google Analytics 4 
 
 On the 5th of every month, at 9 a.m., a job on Google Cloud fetches the clients from the database, pulls last month's numbers from Google Analytics, builds an HTML email with a PDF attached and sends it. At the end, the agency gets a summary of who received it and who failed.
 
+```mermaid
+---
+title: Monthly reports
+---
+flowchart LR
+    Scheduler["Cloud Scheduler<br/>5th, 9 a.m."] --> Job["Job<br/>Cloud Run"]
+    Job --> GA4["Google Analytics"]
+    Job --> DB[("Postgres<br/>Neon")]
+    Job --> Storage["Cloud Storage<br/>PDFs"]
+    Job --> Resend["Resend"]
+```
+
 Through the web app, the team manages clients, sees the history of every send, opens the PDFs, and previews and resends a report.
 
 ```mermaid
+---
+title: Team web app
+---
 flowchart LR
     Team["Agency team"] --> Web["Web app<br/>Vercel"]
-    Web --> API["API<br/>Cloud Run service"]
-    Scheduler["Cloud Scheduler<br/>5th, 9 a.m."] --> Job["Cloud Run Job<br/>Docker image"]
-    Secrets["Secret Manager"] -.-> Job
-    Secrets -.-> API
-    Job --> DB[("Postgres<br/>Neon")]
-    API --> DB
-    Job --> GA4["Google Analytics<br/>Data API"]
-    Job --> Resend["Resend<br/>email sending"]
-    Job --> Storage["Cloud Storage<br/>PDFs"]
-    API --> Storage
-    GitHub["GitHub Actions<br/>CI/CD"] -->|new image| Registry["Artifact Registry"]
-    Registry --> Job
-    Registry --> API
+    Web -->|signed JWT| API["API<br/>Cloud Run"]
+    API --> DB[("Postgres<br/>Neon")]
+    API --> Storage["Cloud Storage<br/>PDFs"]
+    API --> GA4["Google Analytics"]
+    API --> Resend["Resend"]
 ```
 
 ## Highlights
