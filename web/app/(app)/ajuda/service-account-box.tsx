@@ -6,7 +6,8 @@ import type { Settings } from "@/lib/types";
 
 import { CopyButton } from "./copy-button";
 
-const BOX = "flex items-center gap-3 rounded-[14px] border border-border bg-card px-4 py-3";
+/** Highlighted like the status badges: the color token at 14%. */
+const BOX = "flex items-center gap-3 rounded-xl border border-primary/30 bg-primary/14 py-2.5 pr-2.5 pl-4";
 
 /** The service account email (from the API's settings) with a copy button. */
 export async function ServiceAccountBox() {
@@ -25,7 +26,7 @@ export async function ServiceAccountBox() {
 
   return (
     <div className={BOX}>
-      <code className="min-w-0 flex-1 font-mono text-body-small break-all text-foreground">
+      <code className="min-w-0 flex-1 font-mono text-body break-all text-foreground">
         {email}
       </code>
       <CopyButton text={email} />
