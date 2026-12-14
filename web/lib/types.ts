@@ -52,3 +52,8 @@ export type RunPage = {
 export type PdfLink = {
   url: string;
 };
+
+/** GET /settings: install settings shown on the help page. */
+export type Settings = {
+  service_account_email: string;
+};
