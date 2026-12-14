@@ -173,16 +173,16 @@ export default function HelpPage() {
       <Section id="acesso-equipe">
         <Steps>
           <Step>
-            <p>Peça ao administrador para liberar o email Google da pessoa.</p>
-            <p className="text-caption">
-              A lista fica nas configurações do deploy. Veja <Code>docs/deploy.md</Code>, seção
-              “Giving someone access”.
-            </p>
+            <p>Peça ao administrador da ferramenta (hoje, o Bernardo).</p>
           </Step>
           <Step>
-            <p>A pessoa entra com a conta Google desse email.</p>
+            <p>A pessoa entra com a conta Google liberada.</p>
           </Step>
         </Steps>
+        <p className="text-caption">
+          Para quem administra o deploy: a lista fica nas configurações do deploy. Veja{" "}
+          <Code>docs/deploy.md</Code>, seção “Giving someone access”.
+        </p>
       </Section>
     </div>
   );
