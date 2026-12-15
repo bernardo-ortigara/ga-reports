@@ -35,7 +35,7 @@ function NavLinkBase({ href, children, active }: NavLinkProps & { active: boolea
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className="group flex h-[34px] w-full items-center gap-2.5 rounded-lg px-2.5 text-body font-medium text-muted-foreground transition-colors hover:bg-glass hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-[current=page]:bg-glass-border aria-[current=page]:text-foreground"
+      className="group flex h-[34px] w-full items-center gap-2.5 rounded-lg px-2.5 text-body font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-[current=page]:bg-glass-border aria-[current=page]:text-foreground"
     >
       {children}
     </Link>

@@ -50,14 +50,18 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Figma effects (page "Design system"). The inset lines approximate the
+/* Figma effect styles, V2 (page "V2"). The inset lines approximate the
    Liquid Glass light (angle -45deg): brighter top-left edge, fainter
-   bottom-right edge. Pair with the backdrop classes from each style:
-   Glass/Panel = backdrop-blur-xl backdrop-saturate-180 (24px),
-   Glass/Control = backdrop-blur-md backdrop-saturate-180 (12px). */
+   bottom-right edge. Pair each shadow with its backdrop classes:
+   V2/Glass Panel   = shadow-glass-panel   + backdrop-blur-xl backdrop-saturate-180
+                      (login card, dialogs, menus),
+   V2/Glass Surface = shadow-glass-surface + backdrop-blur-lg backdrop-saturate-150
+                      (sidebar and content surfaces: same material for both),
+   V2/Glass Control = shadow-glass-control + backdrop-blur-md backdrop-saturate-180. */
 @theme {
-  --shadow-glass-panel: inset 1px 1px 0 #ffffff1a, inset -1px -1px 0 #ffffff0a, 0 16px 40px #00000073;
-  --shadow-glass-control: inset 1px 1px 0 #ffffff1f, inset -1px -1px 0 #ffffff0d, 0 4px 12px #0000004d;
+  --shadow-glass-panel: inset 1px 1px 0 #ffffff1f, inset -1px -1px 0 #ffffff0a, 0 24px 64px -8px #0000008c;
+  --shadow-glass-surface: inset 1px 1px 0 #ffffff14, inset -1px -1px 0 #ffffff08, 0 12px 32px -8px #00000047;
+  --shadow-glass-control: inset 1px 1px 0 #ffffff1f, inset -1px -1px 0 #ffffff0d, 0 6px 18px -4px #00000066;
 }
 
 /* Figma text styles (page "Design system"). Figma letter spacing is in %. */
@@ -94,37 +98,41 @@
   --text-caption--letter-spacing: 0.01em;
 }
 
-/* Figma variables, collection "Theme" (page "Design system"). Colors with
+/* Figma variables, collection "Theme", mode "V2" (page "V2"). Colors with
    no Figma variable reuse the closest one. */
 :root {
   color-scheme: dark;
 
-  --background: #000000;
-  --foreground: #f5f5f7;
-  --card: #1c1c1e;
-  --card-foreground: #f5f5f7;
-  --popover: rgba(28, 28, 30, 0.72);
+  --background: #05080a;
+  /* Figma paint style "V2/Background". */
+  --background-gradient: linear-gradient(180deg, #030507 0%, #0d161a 50%, #243a43 100%);
+  --foreground: #eef3f3;
+  /* Smoke glass: darkens what is behind it, so muted text stays readable on the
+     lighter bottom of the gradient (contrast 7.3:1 there). */
+  --card: rgba(5, 8, 10, 0.4);
+  --card-foreground: #eef3f3;
+  --popover: rgba(16, 26, 31, 0.74);
   --popover-foreground: var(--foreground);
-  --primary: #0a84ff;
-  --primary-foreground: #ffffff;
+  --primary: #c3d3d2;
+  --primary-foreground: #071014;
   --secondary: var(--glass);
   --secondary-foreground: var(--foreground);
-  --muted: #2c2c2e;
-  --muted-foreground: #98989d;
+  --muted: rgba(255, 255, 255, 0.06);
+  --muted-foreground: #a3b5ba;
   --accent: var(--muted);
   --accent-foreground: var(--foreground);
-  --destructive: #e8554d;
+  --destructive: #e0605a;
   --destructive-foreground: #ffffff;
-  --border: #38383a;
-  --input: #2c2c2e;
-  --ring: #0a84ff;
+  --border: rgba(255, 255, 255, 0.09);
+  --input: rgba(255, 255, 255, 0.06);
+  --ring: #7fa3ae;
   --radius: 0.5rem;
 
-  --success: #45b26b;
-  --warning: #e5b53a;
-  --glass: rgba(255, 255, 255, 0.07);
-  --glass-border: rgba(255, 255, 255, 0.14);
-  --overlay: rgba(0, 0, 0, 0.5);
+  --success: #5fb98a;
+  --warning: #e3b65a;
+  --glass: rgba(5, 8, 10, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --overlay: rgba(2, 4, 5, 0.62);
 
   --sidebar: var(--glass);
   --sidebar-foreground: var(--foreground);
@@ -142,6 +150,8 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image: var(--background-gradient);
+    background-attachment: fixed;
   }
   html {
     @apply font-sans;

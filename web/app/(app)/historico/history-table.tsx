@@ -17,7 +17,7 @@ import type { Run } from "@/lib/types";
 /** Card around the table and its header row (frame "Histórico"). */
 function HistoryTableFrame({ children }: { children: React.ReactNode }) {
   return (
-    <div className="overflow-hidden rounded-[14px] border border-border bg-card">
+    <div className="overflow-hidden rounded-[14px] border border-border bg-card shadow-glass-surface backdrop-blur-lg backdrop-saturate-150">
       <Table className="table-fixed text-body">
         <TableHeader>
           <TableRow className="hover:bg-transparent">

@@ -13,12 +13,12 @@ type LoginPageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-/** Figma: Login and Login / Não autorizado. */
+/** Figma: Login and Login / Não autorizado (page "V2"), a glass card (V2/Glass Panel). */
 export default function LoginPage({ searchParams }: LoginPageProps) {
   return (
     <main className="flex min-h-screen items-center justify-center p-6">
-      <div className="flex w-[340px] flex-col items-center gap-10">
-        <div className="flex flex-col items-center gap-2.5">
+      <div className="flex w-[480px] max-w-full flex-col items-center gap-8 rounded-[28px] border border-glass-border bg-glass px-11 pt-12 pb-10 shadow-glass-panel backdrop-blur-xl backdrop-saturate-180">
+        <div className="flex flex-col items-center gap-2.5 text-center">
           <Logo size="lg" as="h1" />
           <p className="text-title-section text-muted-foreground">
             Relatórios mensais do Google Analytics

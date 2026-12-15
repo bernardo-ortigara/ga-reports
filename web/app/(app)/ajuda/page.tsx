@@ -220,7 +220,7 @@ function TableOfContents() {
   return (
     <nav
       aria-labelledby="indice"
-      className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 xl:sticky xl:top-[42px] xl:col-start-2 xl:row-start-1"
+      className="flex flex-col gap-3 rounded-2xl border border-border bg-card shadow-glass-surface backdrop-blur-lg backdrop-saturate-150 p-5 xl:sticky xl:top-[42px] xl:col-start-2 xl:row-start-1"
     >
       <h2 id="indice" className="text-body font-medium text-foreground">
         Nesta página
@@ -248,7 +248,7 @@ function Section({ id, children }: { id: SectionId; children: React.ReactNode })
     <section
       id={id}
       aria-labelledby={`${id}-titulo`}
-      className="flex scroll-mt-[42px] flex-col gap-5 rounded-2xl border border-border bg-card p-6"
+      className="flex scroll-mt-[42px] flex-col gap-5 rounded-2xl border border-border bg-card shadow-glass-surface backdrop-blur-lg backdrop-saturate-150 p-6"
     >
       <div className="flex flex-col gap-1">
         <h2 id={`${id}-titulo`} className="text-title-section text-foreground">

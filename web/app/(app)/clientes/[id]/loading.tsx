@@ -16,7 +16,7 @@ export default function ClientLoading() {
         {["h-[280px]", "h-[200px]"].map((height) => (
           <div
             key={height}
-            className={`flex min-w-0 flex-1 flex-col gap-5 rounded-2xl border border-border bg-card p-6 ${height}`}
+            className={`flex min-w-0 flex-1 flex-col gap-5 rounded-2xl border border-border bg-card shadow-glass-surface backdrop-blur-lg backdrop-saturate-150 p-6 ${height}`}
           >
             <Skeleton className="h-4 w-40" />
             <Skeleton className="h-9 w-full" />

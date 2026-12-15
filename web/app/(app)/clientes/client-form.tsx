@@ -251,7 +251,7 @@ function Card({
   children: React.ReactNode;
 }) {
   return (
-    <section className="flex min-w-0 flex-1 flex-col gap-5 rounded-2xl border border-border bg-card p-6">
+    <section className="flex min-w-0 flex-1 flex-col gap-5 rounded-2xl border border-border bg-card shadow-glass-surface backdrop-blur-lg backdrop-saturate-150 p-6">
       <div className="flex flex-col gap-1">
         <h2 className="text-title-section text-foreground">{title}</h2>
         <p className="text-body-small text-muted-foreground">{description}</p>
