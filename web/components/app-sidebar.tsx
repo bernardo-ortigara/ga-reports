@@ -16,10 +16,10 @@ const workItems: NavItem[] = [
 /** Below the work screens, separated from them. */
 const helpItems: NavItem[] = [{ href: "/ajuda", label: "Ajuda", icon: CircleHelp }];
 
-/** Floating Liquid Glass sidebar (Figma: Sidebar, frame "Clientes"). */
+/** Floating glass sidebar (Figma: Sidebar, page "V2"). Same glass as the content surfaces. */
 export function AppSidebar() {
   return (
-    <aside className="flex h-full flex-col rounded-[20px] border border-glass-border bg-glass px-4 pt-5 pb-4 shadow-glass-panel backdrop-blur-xl backdrop-saturate-180">
+    <aside className="flex h-full flex-col rounded-[20px] border border-glass-border bg-glass px-4 pt-5 pb-4 shadow-glass-surface backdrop-blur-lg backdrop-saturate-150">
       <Logo className="pt-1 pb-6 pl-2.5" />
       <nav aria-label="Navegação principal" className="flex flex-col gap-3">
         <NavList items={workItems} />

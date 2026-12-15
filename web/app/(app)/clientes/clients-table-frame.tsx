@@ -3,7 +3,7 @@ import { Table, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 /** Card around the table and its header row, shared by the page and loading.tsx. */
 export function ClientsTableFrame({ children }: { children: React.ReactNode }) {
   return (
-    <div className="overflow-hidden rounded-[14px] border border-border bg-card">
+    <div className="overflow-hidden rounded-[14px] border border-border bg-card shadow-glass-surface backdrop-blur-lg backdrop-saturate-150">
       <Table className="table-fixed text-body">
         <TableHeader>
           <TableRow className="hover:bg-transparent">
