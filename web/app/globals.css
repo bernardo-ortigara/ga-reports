@@ -107,7 +107,9 @@
   /* Figma paint style "V2/Background". */
   --background-gradient: linear-gradient(180deg, #030507 0%, #0d161a 50%, #243a43 100%);
   --foreground: #eef3f3;
-  --card: rgba(255, 255, 255, 0.045);
+  /* Smoke glass: darkens what is behind it, so muted text stays readable on the
+     lighter bottom of the gradient (contrast 7.3:1 there). */
+  --card: rgba(5, 8, 10, 0.4);
   --card-foreground: #eef3f3;
   --popover: rgba(16, 26, 31, 0.74);
   --popover-foreground: var(--foreground);
@@ -116,7 +118,7 @@
   --secondary: var(--glass);
   --secondary-foreground: var(--foreground);
   --muted: rgba(255, 255, 255, 0.06);
-  --muted-foreground: #93a7ad;
+  --muted-foreground: #a3b5ba;
   --accent: var(--muted);
   --accent-foreground: var(--foreground);
   --destructive: #e0605a;
@@ -128,7 +130,7 @@
 
   --success: #5fb98a;
   --warning: #e3b65a;
-  --glass: rgba(255, 255, 255, 0.045);
+  --glass: rgba(5, 8, 10, 0.4);
   --glass-border: rgba(255, 255, 255, 0.12);
   --overlay: rgba(2, 4, 5, 0.62);
 
