@@ -9,12 +9,11 @@ type GoogleSignInButtonProps = {
   label: string;
 };
 
-/** Glass "Entrar com Google" button (Figma: Button / Entrar com Google). */
+/** Primary "Entrar com Google" button (Figma: Button / Entrar com Google, page "V2"). */
 export function GoogleSignInButton({ label }: GoogleSignInButtonProps) {
   return (
     <Button
-      variant="secondary"
-      className="h-11 w-full border-glass-border shadow-glass-control backdrop-blur-md backdrop-saturate-180"
+      className="h-12 w-full shadow-[0_8px_24px_-6px_#0000004d]"
       onClick={() =>
         authClient.signIn.social({
           provider: "google",
